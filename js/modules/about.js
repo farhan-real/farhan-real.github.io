@@ -298,24 +298,33 @@ function initHeroFlowArrow() {
     const approachCtrl = { x: tonalLeft + 0.75, y: Math.max(tipY + 9, minEntryY) };
     const angle = Math.atan2(tipY - approachCtrl.y, tipX - approachCtrl.x);
 
+    const dartLen = 11.5;
+    const notchDepth = 7.8;
+    const dockX = tipX - Math.cos(angle) * notchDepth;
+    const dockY = tipY - Math.sin(angle) * notchDepth;
+
     const p2_0 = p1_3;
-    const p2_1 = { x: midX + (tipX - midX) * 0.48, y: dipY };
-    const p2_2 = { x: tipX - Math.cos(angle) * 24, y: tipY - Math.sin(angle) * 24 };
-    const p2_3 = { x: tipX - Math.cos(angle) * 3.5, y: tipY - Math.sin(angle) * 3.5 };
+    const p2_1 = { x: midX + (dockX - midX) * 0.48, y: dipY };
+    const p2_2 = { x: dockX - Math.cos(angle) * 22, y: dockY - Math.sin(angle) * 22 };
+    const p2_3 = { x: dockX, y: dockY };
 
     const primaryPath =
       `M ${p1_0.x.toFixed(1)} ${p1_0.y.toFixed(1)} ` +
       `C ${p1_1.x.toFixed(1)} ${p1_1.y.toFixed(1)}, ${p1_2.x.toFixed(1)} ${p1_2.y.toFixed(1)}, ${p1_3.x.toFixed(1)} ${p1_3.y.toFixed(1)} ` +
       `C ${p2_1.x.toFixed(1)} ${p2_1.y.toFixed(1)}, ${p2_2.x.toFixed(1)} ${p2_2.y.toFixed(1)}, ${p2_3.x.toFixed(1)} ${p2_3.y.toFixed(1)}`;
 
-    // Clean open chevron + tip dot aligned with the curve tangent
-    const wingLen = 8.5;
-    const wingSpread = 0.56;
-    const d1x = tipX - Math.cos(angle - wingSpread) * wingLen;
-    const d1y = tipY - Math.sin(angle - wingSpread) * wingLen;
-    const d2x = tipX - Math.cos(angle + wingSpread) * wingLen;
-    const d2y = tipY - Math.sin(angle + wingSpread) * wingLen;
-    const dartPath = `M ${d1x.toFixed(1)} ${d1y.toFixed(1)} L ${tipX.toFixed(1)} ${tipY.toFixed(1)} L ${d2x.toFixed(1)} ${d2y.toFixed(1)}`;
+    // Subtle trailing outer wake arc hugging the bottom belly of the sweep
+    const wakeA = evalCubic(p1_0, p1_1, p1_2, p1_3, 0.55);
+    const wakeB = evalCubic(p2_0, p2_1, p2_2, p2_3, 0.25);
+    const wakePath = `M ${wakeA.x.toFixed(1)} ${(wakeA.y + 6.5).toFixed(1)} Q ${p1_3.x.toFixed(1)} ${(p1_3.y + 7.5).toFixed(1)}, ${wakeB.x.toFixed(1)} ${(wakeB.y + 6.5).toFixed(1)}`;
+
+    // Clean notched vector dart aligned collinearly with the curve tangent
+    const dartWing = 0.48;
+    const d1x = tipX - Math.cos(angle - dartWing) * dartLen;
+    const d1y = tipY - Math.sin(angle - dartWing) * dartLen;
+    const d2x = tipX - Math.cos(angle + dartWing) * dartLen;
+    const d2y = tipY - Math.sin(angle + dartWing) * dartLen;
+    const dartPath = `M ${d1x.toFixed(1)} ${d1y.toFixed(1)} L ${tipX.toFixed(1)} ${tipY.toFixed(1)} L ${d2x.toFixed(1)} ${d2y.toFixed(1)} L ${dockX.toFixed(1)} ${dockY.toFixed(1)} Z`;
 
     const crossMasterY = findBezierYAtX(p2_0, p2_1, p2_2, p2_3, masterRight - 0.75);
     const crossTonalY = findBezierYAtX(p2_0, p2_1, p2_2, p2_3, tonalLeft + 0.75);
@@ -331,6 +340,10 @@ function initHeroFlowArrow() {
     const tTop = crossTonalY - tonalGateHalf;
     const tBot = crossTonalY + tonalGateHalf;
 
+    const drift = hoverMix * 3;
+    const curveMidY = findBezierYAtX(p2_0, p2_1, p2_2, p2_3, (mX + tX) * 0.5);
+    const lowerY = Math.max(crossMasterY, curveMidY) + 12;
+
     svg.setAttribute('viewBox', `0 0 ${layoutRect.width.toFixed(1)} ${layoutRect.height.toFixed(1)}`);
     svg.innerHTML = `
       <defs>
@@ -340,18 +353,23 @@ function initHeroFlowArrow() {
         </linearGradient>
       </defs>
 
-      <!-- Clean border portals with neat rounded end-dots -->
+      <!-- Master border exit: splits cleanly with asymmetric snapped angles -->
       <rect class="hero-flow-mask-in" x="${(mX - 3.0).toFixed(1)}" y="${mTop.toFixed(1)}" width="3.0" height="${(masterGateHalf * 2).toFixed(1)}" />
       <rect class="hero-flow-mask-out" x="${mX.toFixed(1)}" y="${mTop.toFixed(1)}" width="3.0" height="${(masterGateHalf * 2).toFixed(1)}" />
-      <circle class="hero-flow-cap-dot hero-flow-cap-dot--master" cx="${mX.toFixed(1)}" cy="${mTop.toFixed(1)}" r="2.1" />
-      <circle class="hero-flow-cap-dot hero-flow-cap-dot--master" cx="${mX.toFixed(1)}" cy="${mBot.toFixed(1)}" r="2.1" />
+      <path class="hero-flow-flap hero-flow-flap--master" d="M ${mX.toFixed(1)} ${mTop.toFixed(1)} L ${(mX + 3.5 + hoverMix * 1.5).toFixed(1)} ${(mTop - 6.5 - hoverMix).toFixed(1)} M ${mX.toFixed(1)} ${mBot.toFixed(1)} L ${(mX + 6.5 + hoverMix * 2).toFixed(1)} ${(mBot + 2.5 + hoverMix * 0.8).toFixed(1)}" />
 
+      <!-- Live Web Apps border entry: splits cleanly with asymmetric inward dents -->
       <rect class="hero-flow-mask-out" x="${(tX - 3.0).toFixed(1)}" y="${tTop.toFixed(1)}" width="3.0" height="${(tonalGateHalf * 2).toFixed(1)}" />
       <rect class="hero-flow-mask-tonal" x="${tX.toFixed(1)}" y="${tTop.toFixed(1)}" width="3.0" height="${(tonalGateHalf * 2).toFixed(1)}" />
-      <circle class="hero-flow-cap-dot hero-flow-cap-dot--tonal" cx="${tX.toFixed(1)}" cy="${tTop.toFixed(1)}" r="2.1" />
-      <circle class="hero-flow-cap-dot hero-flow-cap-dot--tonal" cx="${tX.toFixed(1)}" cy="${tBot.toFixed(1)}" r="2.1" />
+      <path class="hero-flow-flap hero-flow-flap--tonal" d="M ${tX.toFixed(1)} ${tTop.toFixed(1)} L ${(tX + 5.5 + hoverMix * 1.5).toFixed(1)} ${(tTop - 1.4).toFixed(1)} M ${tX.toFixed(1)} ${tBot.toFixed(1)} L ${(tX + 2.4 + hoverMix).toFixed(1)} ${(tBot + 6 + hoverMix * 1.5).toFixed(1)}" />
 
-      <!-- Primary path & hover pulse -->
+      <!-- 3 varied, non-parallel debris pieces at distinct placements -->
+      <path class="hero-flow-frag-bar" d="M ${(mX - 11.5 - drift * 0.4).toFixed(1)} ${(crossMasterY - 13.2 - drift * 0.3).toFixed(1)} L ${(mX - 5.5 - drift * 0.4).toFixed(1)} ${(crossMasterY - 11.4 - drift * 0.3).toFixed(1)}" />
+      <path class="hero-flow-frag-bar hero-flow-frag-bar--mint" d="M ${(tX - 6 - drift * 0.6).toFixed(1)} ${(lowerY + 1 + drift * 0.4).toFixed(1)} L ${(tX - 1.5 - drift * 0.6).toFixed(1)} ${(lowerY + 0.2 + drift * 0.4).toFixed(1)}" />
+      <polygon class="hero-flow-frag-chip hero-flow-frag-chip--mint" points="${(tX + 7.5 + drift * 0.5).toFixed(1)},${(crossTonalY + 10.5 + drift * 0.3).toFixed(1)} ${(tX + 12 + drift * 0.5).toFixed(1)},${(crossTonalY + 11.5 + drift * 0.3).toFixed(1)} ${(tX + 9.5 + drift * 0.5).toFixed(1)},${(crossTonalY + 14.5 + drift * 0.3).toFixed(1)}" />
+
+      <!-- Wake arc, primary path, & hover pulse -->
+      <path class="hero-flow-wake" d="${wakePath}" />
       <path class="hero-flow-primary" d="${primaryPath}" />
       <path class="hero-flow-pulse" d="${primaryPath}" />
 
@@ -359,9 +377,8 @@ function initHeroFlowArrow() {
       <circle class="hero-flow-origin-ring" cx="${startX.toFixed(1)}" cy="${startY.toFixed(1)}" r="${(4.5 + hoverMix * 0.8).toFixed(2)}" />
       <circle class="hero-flow-origin-dot" cx="${startX.toFixed(1)}" cy="${startY.toFixed(1)}" r="1.8" />
 
-      <!-- Clean minimal pointer -->
+      <!-- Sleek notched dart -->
       <path class="hero-flow-dart" d="${dartPath}" />
-      <circle class="hero-flow-tip-dot" cx="${(tipX + Math.cos(angle) * 3.5).toFixed(1)}" cy="${(tipY + Math.sin(angle) * 3.5).toFixed(1)}" r="1.6" />
     `;
 
     const primary = svg.querySelector('.hero-flow-primary');

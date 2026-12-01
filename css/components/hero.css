@@ -188,25 +188,65 @@
   fill: var(--md-mint-container);
 }
 
-.hero-flow-cap-dot {
-  transition: fill var(--transition-fast);
+.hero-flow-flap {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transition: stroke var(--transition-fast);
 }
 
-.hero-flow-cap-dot--master {
-  fill: var(--md-primary-border);
+.hero-flow-flap--master {
+  stroke: var(--md-primary-border);
 }
 
-.hero-layout:has(.hero-master:hover) .hero-flow-cap-dot--master {
-  fill: var(--md-primary);
+.hero-layout:has(.hero-master:hover) .hero-flow-flap--master {
+  stroke: var(--md-primary);
 }
 
-.hero-flow-cap-dot--tonal {
-  fill: var(--md-mint-border);
+.hero-flow-flap--tonal {
+  stroke: var(--md-mint-border);
 }
 
-.hero-layout:has(.hero-tile--tonal:hover) .hero-flow-cap-dot--tonal,
-.hero-layout:has(.hero-live-highlight:hover) .hero-flow-cap-dot--tonal {
-  fill: var(--md-mint);
+.hero-layout:has(.hero-tile--tonal:hover) .hero-flow-flap--tonal,
+.hero-layout:has(.hero-live-highlight:hover) .hero-flow-flap--tonal {
+  stroke: var(--md-mint);
+}
+
+.hero-flow-frag-bar {
+  fill: none;
+  stroke: var(--md-primary);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.82;
+}
+
+.hero-flow-frag-bar--mint {
+  stroke: var(--md-mint);
+}
+
+.hero-flow-frag-chip {
+  fill: var(--md-primary-container);
+  stroke: var(--md-primary);
+  stroke-width: 1.25;
+}
+
+.hero-flow-frag-chip--mint {
+  fill: var(--md-mint-container);
+  stroke: var(--md-mint);
+}
+
+.hero-flow-wake {
+  fill: none;
+  stroke: var(--md-primary);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  opacity: 0.42;
+  transition: opacity var(--transition-fast);
+}
+
+.hero-layout:has(.hero-live-highlight:hover) .hero-flow-wake,
+.hero-layout:has(.hero-tile--tonal:hover) .hero-flow-wake {
+  opacity: 0.78;
 }
 
 .hero-flow-origin-ring {
@@ -243,15 +283,10 @@
 }
 
 .hero-flow-dart {
-  fill: none;
+  fill: var(--md-mint-container);
   stroke: var(--md-mint);
-  stroke-width: 2;
-  stroke-linecap: round;
+  stroke-width: 1.8;
   stroke-linejoin: round;
-}
-
-.hero-flow-tip-dot {
-  fill: var(--md-mint);
 }
 
 .hero-layout:has(.hero-live-highlight:hover) .hero-flow-primary,
