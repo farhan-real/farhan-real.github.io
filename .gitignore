@@ -1,4 +1,8 @@
 *.md
+*secret*
+*.ps1
+*.sh
+*.txt
 
 .DS_Store
 Thumbs.db
