@@ -1,0 +1,102 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: var(--hypr-gap);
+}
+
+.about-card {
+  background-color: var(--md-surface-container-low);
+  border: var(--hypr-border) solid var(--md-outline-variant);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--surface-shadow);
+  padding: 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  transition: border-color var(--transition-fast), transform var(--transition-lift), background-color var(--transition-fast);
+}
+
+.about-card:hover {
+  background-color: var(--md-surface-container);
+  transform: translateY(-3px);
+}
+
+.about-card--0:hover {
+  border-color: var(--md-primary);
+}
+
+.about-card--1:hover {
+  border-color: var(--md-secondary);
+}
+
+.about-card--2:hover {
+  border-color: var(--md-tertiary);
+}
+
+.about-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.about-icon-badge {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  transition: transform var(--transition-lift);
+}
+
+.about-card:hover .about-icon-badge {
+  transform: scale(1.06);
+}
+
+.about-card--0 .about-icon-badge {
+  border-radius: 50% 50% 50% 10px;
+  background-color: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.about-card--1 .about-icon-badge {
+  border-radius: 16px;
+  background-color: var(--md-secondary);
+  color: var(--md-on-secondary);
+}
+
+.about-card--2 .about-icon-badge {
+  border-radius: 50% 50% 12px 12px;
+  background-color: var(--md-tertiary);
+  color: var(--md-on-tertiary);
+}
+
+.about-index {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--md-surface-container);
+}
+
+.about-card h3 {
+  font-family: var(--font-title);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.about-card p {
+  color: var(--md-on-surface-variant);
+  font-size: 0.91rem;
+  line-height: 1.6;
+}
+
+@media screen and (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,75 @@
+.bg-mosaic {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  display: grid;
+  justify-content: start;
+  align-content: start;
+  gap: 0;
+  padding: 0;
+}
+
+.bg-tile-cell {
+  width: 100%;
+  height: 100%;
+  border-right: 1px solid rgba(148, 163, 184, 0.025);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.025);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bg-tile-inner {
+  --tile-rot: 0deg;
+  --tile-alpha: 0.05;
+  --tile-stroke: var(--md-primary);
+  --tile-accent: var(--md-tertiary);
+  width: 100%;
+  height: 100%;
+  opacity: var(--tile-alpha);
+  transform: rotate(var(--tile-rot)) scale(1);
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s var(--motion-standard);
+  will-change: transform, opacity;
+}
+
+[data-theme="light"] .bg-tile-cell {
+  border-right-color: rgba(100, 116, 139, 0.04);
+  border-bottom-color: rgba(100, 116, 139, 0.04);
+}
+
+[data-theme="light"] .bg-tile-inner {
+  --tile-alpha: 0.065;
+}
+
+.bg-tile-inner.is-swapping {
+  opacity: 0;
+  transform: rotate(var(--tile-rot)) scale(0.9);
+  transition:
+    opacity 0.22s var(--motion-standard),
+    transform 0.22s var(--motion-standard);
+}
+
+.bg-tile-inner svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bg-tile-inner .tile-stroke {
+  stroke: var(--tile-stroke);
+}
+
+.bg-tile-inner .tile-accent {
+  stroke: var(--tile-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-tile-inner {
+    transition: none;
+  }
+}

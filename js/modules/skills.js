@@ -6,8 +6,8 @@ export function renderSkills() {
 
   container.innerHTML = skillsData
     .map(
-      (cat) => `
-      <div class="skill-category">
+      (cat, idx) => `
+      <article class="skill-category skill-category--${idx % 4}">
         <div class="skill-category-header">
           <div class="skill-category-icon">
             <i class="${cat.icon}"></i>
@@ -27,7 +27,7 @@ export function renderSkills() {
             )
             .join('')}
         </div>
-      </div>
+      </article>
     `
     )
     .join('');

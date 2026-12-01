@@ -9,39 +9,47 @@
   <!-- Google Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components/bg-mosaic.css" />
   <link rel="stylesheet" href="css/components/navbar.css" />
+  <link rel="stylesheet" href="css/components/hero.css" />
+  <link rel="stylesheet" href="css/components/about.css" />
   <link rel="stylesheet" href="css/components/skills.css" />
   <link rel="stylesheet" href="css/components/projects.css" />
+  <link rel="stylesheet" href="css/components/education.css" />
+  <link rel="stylesheet" href="css/components/contact.css" />
 </head>
 <body>
+  <div class="bg-mosaic" id="bg-mosaic" aria-hidden="true"></div>
 
-  <!-- ================= NAVBAR ================= -->
+  <!-- ================= WAYBAR NAVBAR ================= -->
   <header class="header" id="header">
-    <nav class="nav container">
+    <nav class="nav">
       <a href="#hero" class="nav-logo" id="nav-brand-logo">
-        <span class="logo-accent">&lt;</span><span id="nav-brand-name">Farhan</span><span class="logo-accent logo-closing">/&gt;</span>
+        <span class="brand-mark">F</span><span id="nav-brand-name">Farhan</span>
       </a>
 
       <div class="nav-menu" id="nav-menu">
         <ul class="nav-list">
-          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-          <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
-          <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-          <li class="nav-item"><a href="#education" class="nav-link">Education</a></li>
-          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+          <li class="nav-item"><a href="#hero" class="nav-link active-link"><span class="ws-num">1</span><span class="ws-label">Home</span></a></li>
+          <li class="nav-item"><a href="#about" class="nav-link"><span class="ws-num">2</span><span class="ws-label">About</span></a></li>
+          <li class="nav-item"><a href="#skills" class="nav-link"><span class="ws-num">3</span><span class="ws-label">Skills</span></a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link"><span class="ws-num">4</span><span class="ws-label">Projects</span></a></li>
+          <li class="nav-item"><a href="#education" class="nav-link"><span class="ws-num">5</span><span class="ws-label">Education</span></a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link"><span class="ws-num">6</span><span class="ws-label">Contact</span></a></li>
         </ul>
       </div>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" aria-pressed="true">
           <i class="fa-solid fa-moon"></i>
+          <span class="theme-label">Dark</span>
         </button>
         <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
           <i class="fa-solid fa-bars"></i>
@@ -51,32 +59,74 @@
   </header>
 
   <main>
-    <!-- ================= HERO ================= -->
-    <section class="hero section" id="hero">
-      <div class="hero-container container">
-        <div class="hero-badge" id="hero-badge"></div>
-        <h1 class="hero-title">
-          Hi, I'm <span class="text-gradient" id="hero-name">Farhan</span>.
-        </h1>
-        <h2 class="hero-subtitle" id="hero-subtitle"></h2>
-        <p class="hero-description" id="hero-desc"></p>
+    <!-- ================= HERO (MASTER-STACK WORKSPACE) ================= -->
+    <section class="hero" id="hero">
+      <div class="container hero-layout">
+        <article class="hero-master">
+          <div class="hero-topbar">
+            <div class="hero-badge" id="hero-badge"></div>
+            <span class="hero-location"><i class="fa-solid fa-location-dot"></i> Chennai, India</span>
+          </div>
 
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">View Projects <i class="fa-solid fa-arrow-right"></i></a>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="hero-github-btn">
-            <i class="fa-brands fa-github"></i> GitHub Profile
-          </a>
-        </div>
+          <div class="hero-main-copy">
+            <h1 class="hero-title">
+              Hi, I'm <span class="hero-name-accent" id="hero-name">Farhan</span>.
+            </h1>
+            <h2 class="hero-subtitle" id="hero-subtitle"></h2>
+            <p class="hero-description" id="hero-desc"></p>
+          </div>
 
-        <div class="hero-socials" id="hero-socials"></div>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-tonal" id="hero-github-btn">
+              <i class="fa-brands fa-github"></i>
+              <span>GitHub Profile</span>
+            </a>
+          </div>
+        </article>
+
+        <aside class="hero-stack">
+          <div class="hero-tile">
+            <div class="window-bar">
+              <span class="window-label">Profile Overview</span>
+              <span class="m3-shapes" aria-hidden="true">
+                <span class="m3-shape-dot"></span>
+                <span class="m3-shape-squircle"></span>
+                <span class="m3-shape-pill"></span>
+              </span>
+            </div>
+            <div class="sysfetch-list" id="hero-sysfetch"></div>
+            <div class="hero-socials" id="hero-socials"></div>
+          </div>
+
+          <div class="hero-tile hero-tile--tonal">
+            <div class="window-bar">
+              <span class="window-label">Live Web Apps</span>
+              <span class="window-pill">Interactive</span>
+            </div>
+            <p class="quick-apps-title">Interactive applications running directly in your browser.</p>
+            <div class="quick-apps-grid" id="hero-quick-apps"></div>
+          </div>
+        </aside>
       </div>
     </section>
 
     <!-- ================= ABOUT ================= -->
     <section class="about section" id="about">
       <div class="container">
-        <h2 class="section-title">About Me</h2>
-        <p class="section-subtitle">A glimpse into my background and what drives me</p>
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="ws-tag ws-tag--coral">Background</span>
+            <span class="section-rule"></span>
+          </div>
+          <div class="section-heading-row">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">Engineering approach, focus areas, and what I build</p>
+          </div>
+        </div>
 
         <div class="about-grid" id="about-cards-container"></div>
       </div>
@@ -85,8 +135,16 @@
     <!-- ================= SKILLS ================= -->
     <section class="skills section" id="skills">
       <div class="container">
-        <h2 class="section-title">Skills & Tech Stack</h2>
-        <p class="section-subtitle">Technologies I work with</p>
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="ws-tag ws-tag--mint">Tech Stack</span>
+            <span class="section-rule"></span>
+          </div>
+          <div class="section-heading-row">
+            <h2 class="section-title">Skills &amp; Tech Stack</h2>
+            <p class="section-subtitle">Core languages, runtimes, and tools across my projects</p>
+          </div>
+        </div>
 
         <div class="skills-grid" id="skills-container"></div>
       </div>
@@ -95,8 +153,16 @@
     <!-- ================= PROJECTS ================= -->
     <section class="projects section" id="projects">
       <div class="container">
-        <h2 class="section-title">Featured Projects</h2>
-        <p class="section-subtitle">Real-world applications and web experiments hosted on GitHub</p>
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="ws-tag">Portfolio</span>
+            <span class="section-rule"></span>
+          </div>
+          <div class="section-heading-row">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Self-contained applications, engines, and developer tooling</p>
+          </div>
+        </div>
 
         <div class="projects-filters" id="project-filters"></div>
         <div class="projects-grid" id="projects-container"></div>
@@ -106,8 +172,16 @@
     <!-- ================= EDUCATION ================= -->
     <section class="education section" id="education">
       <div class="container">
-        <h2 class="section-title">Education</h2>
-        <p class="section-subtitle">My academic roadmap</p>
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="ws-tag ws-tag--violet">Academics</span>
+            <span class="section-rule"></span>
+          </div>
+          <div class="section-heading-row">
+            <h2 class="section-title">Education</h2>
+            <p class="section-subtitle">Academic milestones and coursework focus</p>
+          </div>
+        </div>
 
         <div class="timeline" id="education-timeline"></div>
       </div>
@@ -116,30 +190,59 @@
     <!-- ================= CONTACT ================= -->
     <section class="contact section" id="contact">
       <div class="container">
-        <div class="contact-box">
-          <h2 class="section-title">Let's Connect</h2>
-          <p class="contact-text">
-            Whether you want to discuss a project, collaborate on open-source, or just say hi, feel free to drop an email or reach out on GitHub.
-          </p>
-          <div class="contact-actions">
-            <a href="#" id="contact-email-btn" class="btn btn-primary">
-              <i class="fa-solid fa-paper-plane"></i> Send an Email
-            </a>
-            <a href="#" id="contact-github-btn" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-              <i class="fa-brands fa-github"></i> Follow on GitHub
-            </a>
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="ws-tag ws-tag--violet">Get in Touch</span>
+            <span class="section-rule"></span>
+          </div>
+        </div>
+
+        <div class="contact-dock">
+          <div class="contact-copy">
+            <span class="contact-kicker">
+              <i class="fa-solid fa-paper-plane"></i> Direct Contact
+            </span>
+            <h2 class="contact-heading">Let's build something together.</h2>
+            <p class="contact-text">
+              Whether you want to discuss a project, collaborate on open-source software, or talk internships, feel free to reach out below.
+            </p>
+          </div>
+
+          <div class="contact-panel">
+            <button type="button" class="copy-email-btn" id="contact-copy-email" aria-label="Copy email address">
+              <span class="copy-email-text">farhanworld777@gmail.com</span>
+              <i class="fa-regular fa-copy copy-email-icon"></i>
+            </button>
+            <div class="contact-actions">
+              <a href="#" id="contact-email-btn" class="btn btn-primary">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Email</span>
+              </a>
+              <a href="#" id="contact-github-btn" target="_blank" rel="noopener noreferrer" class="btn btn-tonal">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="#" id="contact-linkedin-btn" target="_blank" rel="noopener noreferrer" class="btn btn-outline contact-social-wide">
+                <i class="fa-brands fa-linkedin-in"></i>
+                <span>Connect on LinkedIn</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
+  <!-- ================= FOOTER (BOTTOM WAYBAR) ================= -->
   <footer class="footer">
-    <div class="container footer-container">
-      <p>&copy; <span id="current-year"></span> Shaik Farhan. Hosted on GitHub Pages.</p>
-      <div class="footer-links">
-        <a href="#hero">Back to Top <i class="fa-solid fa-arrow-up"></i></a>
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-left">
+          <p>&copy; <span id="current-year"></span> <span id="footer-name">Shaik Farhan</span>. Hosted on GitHub Pages.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#hero">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
       </div>
     </div>
   </footer>

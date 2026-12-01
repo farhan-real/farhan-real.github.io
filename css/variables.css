@@ -1,53 +1,118 @@
 :root {
-  /* Fonts */
+  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-title: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Transitions */
-  --transition-fast: 0.2s ease;
-  --transition-normal: 0.3s ease;
+  --motion-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-expressive: cubic-bezier(0.22, 1.15, 0.36, 1);
+  --transition-fast: 0.18s var(--motion-standard);
+  --transition-normal: 0.28s var(--motion-standard);
+  --transition-lift: 0.24s var(--motion-expressive);
 
-  /* Container Sizes */
-  --container-max-width: 1100px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --container-max-width: 1160px;
+  --hypr-gap: 14px;
+  --hypr-border: 1.5px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
 }
 
 /* Light Theme Variables */
+/* Light Theme: Material 3 Expressive Organic Sage + Terracotta */
 [data-theme="light"] {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #f1f5f9;
-  
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --border-color: #e2e8f0;
+  --md-surface-dim: #e5e2f0;
+  --md-surface: #f6f4fb;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #ffffff;
+  --md-surface-container: #edf0f7;
+  --md-surface-container-high: #e3e8f2;
+  --md-surface-container-highest: #d7deec;
 
-  --accent-primary: #3b82f6;
-  --accent-hover: #2563eb;
-  --accent-glow: rgba(59, 130, 246, 0.15);
+  --md-on-surface: #151722;
+  --md-on-surface-variant: #4c5266;
+  --md-outline: #7c8299;
+  --md-outline-variant: #cfd6e6;
 
-  --card-bg: #ffffff;
-  --card-border: #e2e8f0;
-  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  /* Sky-Cobalt (Primary) */
+  --md-primary: #0061a4;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d3e8ff;
+  --md-on-primary-container: #001d36;
+  --md-primary-border: #87bff5;
+
+  /* Coral-Rose (Secondary) */
+  --md-secondary: #be2750;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #ffd9e0;
+  --md-on-secondary-container: #400014;
+  --md-secondary-border: #f59fb3;
+
+  /* Iris-Violet (Tertiary) */
+  --md-tertiary: #5941c6;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #e6dfff;
+  --md-on-tertiary-container: #1a0661;
+  --md-tertiary-border: #b8a6f8;
+
+  /* Mint-Emerald */
+  --md-mint: #0a6e4a;
+  --md-on-mint: #ffffff;
+  --md-mint-container: #c4f7de;
+  --md-on-mint-container: #002113;
+  --md-mint-border: #74d9ae;
+
+  --hypr-bar-bg: rgba(255, 255, 255, 0.88);
+  --surface-shadow: 0 2px 10px rgba(21, 23, 34, 0.04);
 }
 
 /* Dark Theme Variables (Default) */
+/* Dark Theme: Mineral Charcoal + Matcha Mint + Terracotta */
 [data-theme="dark"] {
-  --bg-primary: #0b0f19;
-  --bg-secondary: #111827;
-  --bg-tertiary: #1f2937;
+  --md-surface-dim: #0c0d13;
+  --md-surface: #111219;
+  --md-surface-container-lowest: #0e0f15;
+  --md-surface-container-low: #181a24;
+  --md-surface-container: #202330;
+  --md-surface-container-high: #282c3c;
+  --md-surface-container-highest: #32374a;
 
-  --text-main: #f9fafb;
-  --text-muted: #9ca3af;
-  --border-color: #1f2937;
+  --md-on-surface: #eceef7;
+  --md-on-surface-variant: #a4a9bf;
+  --md-outline: #70768f;
+  --md-outline-variant: #2f3447;
 
-  --accent-primary: #60a5fa;
-  --accent-hover: #3b82f6;
-  --accent-glow: rgba(96, 165, 250, 0.2);
+  /* Sky-Cobalt (Primary) */
+  --md-primary: #82c8ff;
+  --md-on-primary: #002745;
+  --md-primary-container: #153759;
+  --md-on-primary-container: #d3e9ff;
+  --md-primary-border: #3c6e9e;
 
-  --card-bg: #111827;
-  --card-border: #1f2937;
-  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  /* Coral-Rose (Secondary) */
+  --md-secondary: #ff8fa3;
+  --md-on-secondary: #4a071b;
+  --md-secondary-container: #4d1b2c;
+  --md-on-secondary-container: #ffd9e0;
+  --md-secondary-border: #8a3a52;
+
+  /* Iris-Violet (Tertiary) */
+  --md-tertiary: #c8b8ff;
+  --md-on-tertiary: #231161;
+  --md-tertiary-container: #3a2978;
+  --md-on-tertiary-container: #eee7ff;
+  --md-tertiary-border: #6955b3;
+
+  /* Mint-Emerald */
+  --md-mint: #6be5b4;
+  --md-on-mint: #002b1d;
+  --md-mint-container: #113e33;
+  --md-on-mint-container: #c5fae3;
+  --md-mint-border: #2a7560;
+
+  --hypr-bar-bg: rgba(24, 26, 36, 0.88);
+  --surface-shadow: none;
 }

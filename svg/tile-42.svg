@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <polygon class="tile-stroke" points="14,18 46,50 14,50" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle class="tile-accent" cx="42" cy="22" r="8" stroke-width="1.4"/>
+</svg>

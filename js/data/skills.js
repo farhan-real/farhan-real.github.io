@@ -23,7 +23,7 @@ export const skillsData = [
     items: [
       { name: "WebAssembly (WASM)", icon: "devicon-wasm-original colored" },
       { name: "HTML5 Canvas 2D", icon: "devicon-html5-plain colored" },
-      { name: "Web Audio & Worklets", icon: "fa-solid fa-waveform-lines" },
+      { name: "Web Audio & Worklets", icon: "fa-solid fa-wave-square" },
       { name: "Web Workers", icon: "fa-solid fa-gears" },
       { name: "React", icon: "devicon-react-original colored" },
       { name: "Tailwind CSS", icon: "devicon-tailwindcss-original colored" }

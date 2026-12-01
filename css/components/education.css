@@ -1,0 +1,121 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hypr-gap);
+}
+
+.edu-card {
+  display: grid;
+  grid-template-columns: 215px 1fr;
+  gap: 1.45rem;
+  background-color: var(--md-surface-container-low);
+  border: var(--hypr-border) solid var(--md-outline-variant);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--surface-shadow);
+  padding: 1.45rem 1.65rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.edu-card:hover {
+  border-color: var(--md-primary);
+  background-color: var(--md-surface-container);
+}
+
+.edu-card--current {
+  border-color: var(--md-primary-border);
+  background-color: var(--md-surface-container);
+}
+
+.edu-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-right: 1.25rem;
+  border-right: 1px solid var(--md-outline-variant);
+}
+
+.edu-node-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.edu-step {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--md-surface-container-highest);
+  color: var(--md-on-surface-variant);
+}
+
+.edu-card--current .edu-step {
+  background-color: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.edu-status {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.2rem 0.58rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--md-mint-container);
+  color: var(--md-on-mint-container);
+  border: 1px solid var(--md-mint-border);
+}
+
+.edu-period {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--md-primary);
+}
+
+.edu-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.edu-institution {
+  font-family: var(--font-title);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.edu-degree {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--md-primary);
+}
+
+.edu-desc {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--md-on-surface-variant);
+  line-height: 1.55;
+}
+
+@media screen and (max-width: 768px) {
+  .edu-card {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.35rem;
+  }
+
+  .edu-rail {
+    flex-direction: row;
+    align-items: center;
+    padding-right: 0;
+    padding-bottom: 0.85rem;
+    border-right: none;
+    border-bottom: 1px solid var(--md-outline-variant);
+  }
+}

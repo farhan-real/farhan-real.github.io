@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle class="tile-accent" cx="32" cy="19" r="9" stroke-width="1.4"/>
+  <rect class="tile-stroke" x="18" y="28" width="28" height="24" rx="5" stroke-width="1.4"/>
+</svg>

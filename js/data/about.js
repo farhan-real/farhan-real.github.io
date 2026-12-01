@@ -25,34 +25,34 @@ export const aboutData = {
       description: "I build responsive web applications and standalone software tools, focusing on modular architecture, zero runtime bloat, and fast execution."
     },
     {
-      icon: "fa-solid fa-graduation-cap",
-      title: "Student",
-      description: "Undergraduate Computer Science student with a strong foundation in data structures, algorithms, and systems design."
-    },
-    {
       icon: "fa-solid fa-lightbulb",
       title: "Builder",
       description: "Curious and hands-on. Constantly experimenting with web APIs, custom parsers, reverse-engineering protocols, and mobile platforms."
+    },
+    {
+      icon: "fa-solid fa-graduation-cap",
+      title: "Student",
+      description: "Undergraduate Computer Science student with a strong foundation in data structures, algorithms, and systems design."
     }
   ],
 
   education: [
     {
-      period: "2026 – 2030",
+      period: "2026 - 2030",
       institution: "Vellore Institute of Technology (VIT), Chennai",
-      degree: "Bachelor of Technology – Computer Science and Engineering",
+      degree: "Bachelor of Technology - Computer Science and Engineering",
       description: "Relevant Focus: Data Structures & Algorithms, Object-Oriented Programming, Discrete Mathematics, and Systems Engineering."
     },
     {
       period: "Graduation Year: 2026",
       institution: "Narayana Olympiad School, Chennai",
-      degree: "Higher Secondary Education – Class XII (CBSE Board)",
+      degree: "Higher Secondary Education - Class XII (CBSE Board)",
       description: ""
     },
     {
       period: "Graduation Year: 2024",
-      institution: "Narayana E–Techno School, Chennai",
-      degree: "Secondary School Education – Class X (CBSE Board)",
+      institution: "Narayana E-Techno School, Chennai",
+      degree: "Secondary School Education - Class X (CBSE Board)",
       description: ""
     }
   ]
