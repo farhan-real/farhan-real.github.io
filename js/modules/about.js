@@ -18,7 +18,22 @@ export function renderAbout() {
   if (heroSubtitle) heroSubtitle.textContent = aboutData.roleTitle;
 
   const heroDesc = document.getElementById('hero-desc');
-  if (heroDesc) heroDesc.textContent = aboutData.description;
+  if (heroDesc) {
+    const targetPhrase = 'live in your browser';
+    const rawDesc = aboutData.description;
+    if (rawDesc.includes(targetPhrase)) {
+      const escaped = rawDesc
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      heroDesc.innerHTML = escaped.replace(
+        targetPhrase,
+        `<span class="hero-live-highlight" id="hero-live-highlight">${targetPhrase}</span>`
+      );
+    } else {
+      heroDesc.textContent = rawDesc;
+    }
+  }
 
   const heroGithubBtn = document.getElementById('hero-github-btn');
   if (heroGithubBtn && aboutData.links.github) {
@@ -171,4 +186,249 @@ export function renderAbout() {
   if (footerName) {
     footerName.textContent = aboutData.copyright || aboutData.name;
   }
+
+  initHeroFlowArrow();
+}
+
+function evalCubic(p0, p1, p2, p3, t) {
+  const mt = 1 - t;
+  return {
+    x: mt * mt * mt * p0.x + 3 * mt * mt * t * p1.x + 3 * mt * t * t * p2.x + t * t * t * p3.x,
+    y: mt * mt * mt * p0.y + 3 * mt * mt * t * p1.y + 3 * mt * t * t * p2.y + t * t * t * p3.y
+  };
+}
+
+function evalCubicTangent(p0, p1, p2, p3, t) {
+  const mt = 1 - t;
+  return {
+    x: 3 * mt * mt * (p1.x - p0.x) + 6 * mt * t * (p2.x - p1.x) + 3 * t * t * (p3.x - p2.x),
+    y: 3 * mt * mt * (p1.y - p0.y) + 6 * mt * t * (p2.y - p1.y) + 3 * t * t * (p3.y - p2.y)
+  };
+}
+
+function findBezierYAtX(p0, p1, p2, p3, targetX) {
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 16; i++) {
+    const mid = (lo + hi) * 0.5;
+    if (evalCubic(p0, p1, p2, p3, mid).x < targetX) lo = mid;
+    else hi = mid;
+  }
+  return evalCubic(p0, p1, p2, p3, (lo + hi) * 0.5).y;
+}
+
+function initHeroFlowArrow() {
+  const svg = document.getElementById('hero-flow-arrow');
+  const layout = document.querySelector('.hero-layout');
+  const master = document.querySelector('.hero-master');
+  const desc = document.getElementById('hero-desc');
+  const highlight = document.getElementById('hero-live-highlight');
+  const tonal = document.querySelector('.hero-tile--tonal');
+  const tonalLabel = tonal ? tonal.querySelector('.window-label') : null;
+  const cta = document.querySelector('.hero-cta');
+
+  if (!svg || !layout || !master || !desc || !highlight || !tonal || !tonalLabel || !cta) return;
+
+  let hasAnimated = false;
+  let hoverMix = 0;
+  let hoverTarget = 0;
+  let animRaf = null;
+  let trackUntil = 0;
+
+  function drawArrow() {
+    if (window.innerWidth <= 960) {
+      svg.classList.remove('is-visible');
+      return;
+    }
+
+    const layoutRect = layout.getBoundingClientRect();
+    const masterRect = master.getBoundingClientRect();
+    const descRect = desc.getBoundingClientRect();
+    const tonalRect = tonal.getBoundingClientRect();
+    const labelRect = tonalLabel.getBoundingClientRect();
+    const ctaRect = cta.getBoundingClientRect();
+
+    if (tonalRect.left <= masterRect.right - 20) {
+      svg.classList.remove('is-visible');
+      return;
+    }
+
+    const rects = highlight.getClientRects();
+    const lastRect = rects[rects.length - 1];
+    if (!lastRect) return;
+
+    const masterRight = masterRect.right - layoutRect.left;
+    const descRight = descRect.right - layoutRect.left;
+    const tonalLeft = tonalRect.left - layoutRect.left;
+    const maxSafeY = ctaRect.top - layoutRect.top - 12;
+
+    // Detached origin safely past the sentence period (never touches text or underline)
+    let startX;
+    let startY;
+    if (masterRight - (lastRect.right - layoutRect.left) >= 90) {
+      startX = lastRect.right - layoutRect.left + 18;
+      startY = lastRect.top - layoutRect.top + lastRect.height * 0.52;
+    } else {
+      startX = lastRect.left - layoutRect.left + lastRect.width * 0.65;
+      startY = Math.min(maxSafeY - 18, lastRect.bottom - layoutRect.top + 14);
+    }
+
+    const tonalTop = tonalRect.top - layoutRect.top;
+
+    // Dart tip stops cleanly inside the 24px padding, 8px clear of "Live Web Apps"
+    const tipX = tonalLeft + 16 + hoverMix * 2;
+    const tipY = labelRect.top + labelRect.height * 0.5 - layoutRect.top;
+
+    if (tipX - startX < 55) {
+      svg.classList.remove('is-visible');
+      return;
+    }
+
+    const midX = Math.max(startX + (tipX - startX) * 0.44, Math.min(masterRight - 46, descRight + 16));
+    const baseDip = Math.min(maxSafeY, Math.max(startY + 18, tipY + 22));
+    const dipY = baseDip - hoverMix * 5;
+
+    const p1_0 = { x: startX + 7, y: startY };
+    const p1_1 = { x: startX + (midX - startX) * 0.46, y: startY + 2 };
+    const p1_2 = { x: midX - (midX - startX) * 0.36, y: dipY };
+    const p1_3 = { x: midX, y: dipY };
+
+    // Approach strictly below the 26px top-left corner radius so the border break stays on the straight edge
+    const minEntryY = tonalTop + 42.5;
+    const approachCtrl = { x: tonalLeft + 0.75, y: Math.max(tipY + 9, minEntryY) };
+    const angle = Math.atan2(tipY - approachCtrl.y, tipX - approachCtrl.x);
+
+    const p2_0 = p1_3;
+    const p2_1 = { x: midX + (tipX - midX) * 0.48, y: dipY };
+    const p2_2 = { x: tipX - Math.cos(angle) * 24, y: tipY - Math.sin(angle) * 24 };
+    const p2_3 = { x: tipX - Math.cos(angle) * 3.5, y: tipY - Math.sin(angle) * 3.5 };
+
+    const primaryPath =
+      `M ${p1_0.x.toFixed(1)} ${p1_0.y.toFixed(1)} ` +
+      `C ${p1_1.x.toFixed(1)} ${p1_1.y.toFixed(1)}, ${p1_2.x.toFixed(1)} ${p1_2.y.toFixed(1)}, ${p1_3.x.toFixed(1)} ${p1_3.y.toFixed(1)} ` +
+      `C ${p2_1.x.toFixed(1)} ${p2_1.y.toFixed(1)}, ${p2_2.x.toFixed(1)} ${p2_2.y.toFixed(1)}, ${p2_3.x.toFixed(1)} ${p2_3.y.toFixed(1)}`;
+
+    // Clean open chevron + tip dot aligned with the curve tangent
+    const wingLen = 8.5;
+    const wingSpread = 0.56;
+    const d1x = tipX - Math.cos(angle - wingSpread) * wingLen;
+    const d1y = tipY - Math.sin(angle - wingSpread) * wingLen;
+    const d2x = tipX - Math.cos(angle + wingSpread) * wingLen;
+    const d2y = tipY - Math.sin(angle + wingSpread) * wingLen;
+    const dartPath = `M ${d1x.toFixed(1)} ${d1y.toFixed(1)} L ${tipX.toFixed(1)} ${tipY.toFixed(1)} L ${d2x.toFixed(1)} ${d2y.toFixed(1)}`;
+
+    const crossMasterY = findBezierYAtX(p2_0, p2_1, p2_2, p2_3, masterRight - 0.75);
+    const crossTonalY = findBezierYAtX(p2_0, p2_1, p2_2, p2_3, tonalLeft + 0.75);
+
+    const masterGateHalf = 20 + hoverMix * 3.5;
+    const tonalGateHalf = Math.min(14 + hoverMix * 2, Math.max(9, crossTonalY - (tonalTop + 27)));
+
+    const mX = masterRight - 0.75;
+    const mTop = crossMasterY - masterGateHalf;
+    const mBot = crossMasterY + masterGateHalf;
+
+    const tX = tonalLeft + 0.75;
+    const tTop = crossTonalY - tonalGateHalf;
+    const tBot = crossTonalY + tonalGateHalf;
+
+    svg.setAttribute('viewBox', `0 0 ${layoutRect.width.toFixed(1)} ${layoutRect.height.toFixed(1)}`);
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="hero-strand-grad" gradientUnits="userSpaceOnUse" x1="${startX.toFixed(1)}" y1="${startY.toFixed(1)}" x2="${tipX.toFixed(1)}" y2="${tipY.toFixed(1)}">
+          <stop offset="0%" stop-color="var(--md-primary)" />
+          <stop offset="100%" stop-color="var(--md-mint)" />
+        </linearGradient>
+      </defs>
+
+      <!-- Clean border portals with neat rounded end-dots -->
+      <rect class="hero-flow-mask-in" x="${(mX - 3.0).toFixed(1)}" y="${mTop.toFixed(1)}" width="3.0" height="${(masterGateHalf * 2).toFixed(1)}" />
+      <rect class="hero-flow-mask-out" x="${mX.toFixed(1)}" y="${mTop.toFixed(1)}" width="3.0" height="${(masterGateHalf * 2).toFixed(1)}" />
+      <circle class="hero-flow-cap-dot hero-flow-cap-dot--master" cx="${mX.toFixed(1)}" cy="${mTop.toFixed(1)}" r="2.1" />
+      <circle class="hero-flow-cap-dot hero-flow-cap-dot--master" cx="${mX.toFixed(1)}" cy="${mBot.toFixed(1)}" r="2.1" />
+
+      <rect class="hero-flow-mask-out" x="${(tX - 3.0).toFixed(1)}" y="${tTop.toFixed(1)}" width="3.0" height="${(tonalGateHalf * 2).toFixed(1)}" />
+      <rect class="hero-flow-mask-tonal" x="${tX.toFixed(1)}" y="${tTop.toFixed(1)}" width="3.0" height="${(tonalGateHalf * 2).toFixed(1)}" />
+      <circle class="hero-flow-cap-dot hero-flow-cap-dot--tonal" cx="${tX.toFixed(1)}" cy="${tTop.toFixed(1)}" r="2.1" />
+      <circle class="hero-flow-cap-dot hero-flow-cap-dot--tonal" cx="${tX.toFixed(1)}" cy="${tBot.toFixed(1)}" r="2.1" />
+
+      <!-- Primary path & hover pulse -->
+      <path class="hero-flow-primary" d="${primaryPath}" />
+      <path class="hero-flow-pulse" d="${primaryPath}" />
+
+      <!-- Origin node -->
+      <circle class="hero-flow-origin-ring" cx="${startX.toFixed(1)}" cy="${startY.toFixed(1)}" r="${(4.5 + hoverMix * 0.8).toFixed(2)}" />
+      <circle class="hero-flow-origin-dot" cx="${startX.toFixed(1)}" cy="${startY.toFixed(1)}" r="1.8" />
+
+      <!-- Clean minimal pointer -->
+      <path class="hero-flow-dart" d="${dartPath}" />
+      <circle class="hero-flow-tip-dot" cx="${(tipX + Math.cos(angle) * 3.5).toFixed(1)}" cy="${(tipY + Math.sin(angle) * 3.5).toFixed(1)}" r="1.6" />
+    `;
+
+    const primary = svg.querySelector('.hero-flow-primary');
+    const pulse = svg.querySelector('.hero-flow-pulse');
+    if (primary && pulse) {
+      const len1 = primary.getTotalLength();
+      pulse.style.setProperty('--pulse-len', `${(len1 + 48).toFixed(1)}`);
+      pulse.style.strokeDasharray = `20 ${(len1 + 28).toFixed(1)}`;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!hasAnimated && !reducedMotion) {
+        primary.style.strokeDasharray = `${len1}`;
+        primary.style.strokeDashoffset = `${len1}`;
+        requestAnimationFrame(() => {
+          svg.classList.add('is-visible');
+          requestAnimationFrame(() => {
+            primary.style.strokeDashoffset = '0';
+          });
+        });
+        hasAnimated = true;
+      } else {
+        svg.classList.add('is-visible');
+      }
+    }
+  }
+
+  function stepAnimation(now) {
+    hoverMix += (hoverTarget - hoverMix) * 0.2;
+    if (Math.abs(hoverTarget - hoverMix) < 0.01) {
+      hoverMix = hoverTarget;
+    }
+    drawArrow();
+    if (now < trackUntil || Math.abs(hoverTarget - hoverMix) >= 0.01) {
+      animRaf = requestAnimationFrame(stepAnimation);
+    } else {
+      animRaf = null;
+    }
+  }
+
+  function kickAnimation(isHovering, durationMs = 380) {
+    hoverTarget = isHovering ? 1 : 0;
+    trackUntil = Math.max(trackUntil, performance.now() + durationMs);
+    if (!animRaf) {
+      animRaf = requestAnimationFrame(stepAnimation);
+    }
+  }
+
+  requestAnimationFrame(drawArrow);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawArrow);
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(drawArrow);
+    observer.observe(layout);
+  }
+  window.addEventListener('resize', drawArrow, { passive: true });
+
+  [master, tonal, highlight].forEach((el) => {
+    el.addEventListener('mouseenter', () => kickAnimation(true, 380));
+    el.addEventListener('mouseleave', () => {
+      const stillHovering = master.matches(':hover') || tonal.matches(':hover') || highlight.matches(':hover');
+      kickAnimation(stillHovering, 380);
+    });
+    el.addEventListener('transitionstart', () => {
+      const stillHovering = master.matches(':hover') || tonal.matches(':hover') || highlight.matches(':hover');
+      kickAnimation(stillHovering, 380);
+    });
+  });
 }

@@ -3,6 +3,7 @@
 }
 
 .hero-layout {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(290px, 0.95fr);
   gap: var(--hypr-gap);
@@ -120,6 +121,159 @@
   color: var(--md-on-surface-variant);
   font-size: 0.96rem;
   line-height: 1.65;
+}
+
+.hero-live-highlight {
+  display: inline;
+  color: var(--md-on-surface);
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 0.02em 0.16em;
+  border-radius: 4px;
+  background-image: linear-gradient(transparent 66%, var(--md-mint-container) 66%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: color var(--transition-fast), background-image var(--transition-fast);
+}
+
+.hero-live-highlight:hover {
+  color: var(--md-on-mint-container);
+  background-image: linear-gradient(transparent 22%, var(--md-mint-container) 22%);
+}
+
+.hero-layout:has(.hero-live-highlight:hover) .hero-tile--tonal {
+  border-color: var(--md-mint);
+  transform: translateY(-3px);
+}
+
+.hero-tile--tonal .window-label {
+  transition: transform var(--transition-lift), color var(--transition-fast);
+}
+
+.hero-layout:has(.hero-live-highlight:hover) .hero-tile--tonal .window-label,
+.hero-tile--tonal:hover .window-label {
+  transform: translateX(4px);
+}
+
+.hero-flow-arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.25s var(--motion-standard);
+}
+
+.hero-flow-arrow.is-visible {
+  opacity: 1;
+}
+
+.hero-flow-mask-in {
+  fill: var(--md-surface-container-low);
+  transition: fill var(--transition-fast);
+}
+
+.hero-layout:has(.hero-master:hover) .hero-flow-mask-in {
+  fill: var(--md-surface-container);
+}
+
+.hero-flow-mask-out {
+  fill: var(--md-surface);
+}
+
+.hero-flow-mask-tonal {
+  fill: var(--md-mint-container);
+}
+
+.hero-flow-cap-dot {
+  transition: fill var(--transition-fast);
+}
+
+.hero-flow-cap-dot--master {
+  fill: var(--md-primary-border);
+}
+
+.hero-layout:has(.hero-master:hover) .hero-flow-cap-dot--master {
+  fill: var(--md-primary);
+}
+
+.hero-flow-cap-dot--tonal {
+  fill: var(--md-mint-border);
+}
+
+.hero-layout:has(.hero-tile--tonal:hover) .hero-flow-cap-dot--tonal,
+.hero-layout:has(.hero-live-highlight:hover) .hero-flow-cap-dot--tonal {
+  fill: var(--md-mint);
+}
+
+.hero-flow-origin-ring {
+  fill: var(--md-surface-container-low);
+  stroke: var(--md-primary);
+  stroke-width: 1.7;
+  transition: fill var(--transition-fast), stroke var(--transition-fast);
+}
+
+.hero-layout:has(.hero-master:hover) .hero-flow-origin-ring {
+  fill: var(--md-surface-container);
+}
+
+.hero-flow-origin-dot {
+  fill: var(--md-primary);
+}
+
+.hero-flow-primary {
+  fill: none;
+  stroke: url(#hero-strand-grad);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  opacity: 0.92;
+  transition: stroke-dashoffset 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity var(--transition-fast);
+}
+
+.hero-flow-pulse {
+  fill: none;
+  stroke: var(--md-mint);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.hero-flow-dart {
+  fill: none;
+  stroke: var(--md-mint);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-flow-tip-dot {
+  fill: var(--md-mint);
+}
+
+.hero-layout:has(.hero-live-highlight:hover) .hero-flow-primary,
+.hero-layout:has(.hero-tile--tonal:hover) .hero-flow-primary,
+.hero-layout:has(.hero-master:hover) .hero-flow-primary {
+  opacity: 1;
+}
+
+.hero-layout:has(.hero-live-highlight:hover) .hero-flow-pulse,
+.hero-layout:has(.hero-tile--tonal:hover) .hero-flow-pulse,
+.hero-layout:has(.hero-master:hover) .hero-flow-pulse {
+  opacity: 0.95;
+  animation: heroStrandFlow 1.05s linear infinite;
+}
+
+@keyframes heroStrandFlow {
+  from {
+    stroke-dashoffset: var(--pulse-len, 300);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .hero-cta {
@@ -255,6 +409,12 @@
   border-color: var(--md-mint-border);
   flex: 1;
   justify-content: space-between;
+  transition: border-color var(--transition-fast), transform var(--transition-lift);
+}
+
+.hero-tile--tonal:hover {
+  border-color: var(--md-mint);
+  transform: translateY(-3px);
 }
 
 .hero-tile--tonal .window-bar {
@@ -309,6 +469,14 @@
 }
 
 @media screen and (max-width: 960px) {
+  .hero-flow-arrow {
+    display: none;
+  }
+
+  .hero-live-highlight {
+    white-space: normal;
+  }
+
   .hero-layout {
     grid-template-columns: 1fr;
   }
