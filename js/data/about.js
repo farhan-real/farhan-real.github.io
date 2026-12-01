@@ -7,7 +7,7 @@ export const aboutData = {
   roleTitle: "Computer Science Student & Software Developer",
   statusBadge: "Available for Internships & Projects",
   description:
-    "I create self-contained web applications and developer tools from the ground up. Instead of gluing together heavy external libraries, I write the core logic myself. I focus on speed, clean code, and building software that runs fast without runtime bloat.",
+    "I build web apps, simulations, and tools from scratch in JavaScript, Python, and C++. Rather than wrapping heavy frameworks, I write the core systems myself, from WebAssembly audio and custom languages to optimization solvers and binary decoders. You can run most of them live in your browser.",
 
   email: "farhanworld777@gmail.com",
 
@@ -22,17 +22,17 @@ export const aboutData = {
     {
       icon: "fa-solid fa-laptop-code",
       title: "Developer",
-      description: "I build responsive web applications and standalone software tools, focusing on modular architecture, zero runtime bloat, and fast execution."
+      description: "I write browser apps and desktop tools directly on platform APIs like Canvas, WebAudio, and WebAssembly, keeping latency low and removing build overhead."
     },
     {
       icon: "fa-solid fa-lightbulb",
       title: "Builder",
-      description: "Curious and hands-on. Constantly experimenting with web APIs, custom parsers, reverse-engineering protocols, and mobile platforms."
+      description: "I like taking systems apart to see how they work, from decoding binary QR payloads and modeling radar physics to writing custom domain languages."
     },
     {
       icon: "fa-solid fa-graduation-cap",
       title: "Student",
-      description: "Undergraduate Computer Science student with a strong foundation in data structures, algorithms, and systems design."
+      description: "Computer Science undergrad at VIT Chennai focused on algorithms, systems programming, discrete simulation, and optimization."
     }
   ],
 

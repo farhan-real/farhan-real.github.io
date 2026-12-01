@@ -9,11 +9,11 @@
 
 export const projectCategories = [
   { id: "all", label: "All" },
-  { id: "web", label: "Web Applications" },
+  { id: "web", label: "Web Apps" },
   { id: "tools", label: "Systems & Tools" },
-  { id: "simulations", label: "Simulation & Modeling" },
-  { id: "mobile", label: "Mobile" },
-  { id: "pwa", label: "Progressive Web App"}
+  { id: "simulations", label: "Simulations" },
+  { id: "python", label: "Python & ML" },
+  { id: "mobile", label: "Mobile & PWA" }
 ];
 
 export const projectsData = [
@@ -22,89 +22,89 @@ export const projectsData = [
     type: "Live Web App",
     categories: ["web", "tools", "mobile"],
     icon: "fa-solid fa-compact-disc",
-    description: "A client-side digital signal processing workstation and tracker module player powered by WebAssembly (libopenmpt). Built with a multithreaded architecture that offloads audio synthesis to a background Web Worker feeding an AudioWorklet via zero-copy transferable memory, paired with a 32-node virtualized DOM for catalog navigation.",
-    technologies: ["JavaScript", "WebAssembly (WASM)", "AudioWorklet", "Web Workers", "IndexedDB", "Performance Optimization"],
+    description: "Offline tracker player handling 5,000+ songs in a 32 node virtual list. Starts in 0ms via libopenmpt WebAssembly in a Web Worker piped to an AudioWorklet, compiles MP3/WAV and 64 point FFT data with 2 track lookahead, syncs encoder delay for a clickless native handoff at 0% CPU, and writes streaming ZIP backups.",
+    technologies: ["JavaScript", "WebAssembly", "AudioWorklet", "Web Workers", "FFT", "Virtual DOM"],
     site: "https://farhan-real.github.io/XM-Studio/",
     code: "https://github.com/farhan-real/XM-Studio"
-  },
-  {
-    name: "Information Pathway",
-    type: "Windows App",
-    categories: ["simulations", "tools"],
-    icon: "fa-solid fa-circle-nodes",
-    description: "An agent-based discrete-event network diffusion simulator and reverse cascade tomography engine. Uses calibrated Random Forest and Ridge regression models to simulate information propagation, narrative distortion, and Bayesian echo-chamber reinforcement across complex social graphs with a decoupled 20 TPS animation engine.",
-    technologies: ["Python", "NetworkX", "Scikit-Learn", "Cytoscape.js", "Discrete-Event Simulation"],
-    site: null, // Desktop application / PyWebView
-    code: "https://github.com/farhan-real/information-pathway"
-  },
-  {
-    name: "Nothing X Advanced EQ Encoder/Decoder",
-    type: "CLI Tool",
-    categories: ["tools"],
-    icon: "fa-solid fa-sliders",
-    description: "A cross-platform Python tool to reverse-engineer, parse, and generate Nothing X 8-band parametric EQ profiles. Decodes Gzip-compressed binary QR payloads from screenshots, validates parameters against hardware limits, and programmatically exports custom dot-matrix QR cards.",
-    technologies: ["Python", "Binary Parsing (Gzip)", "Computer Vision (ZBar)", "Hardware Validation"],
-    site: null, // Python CLI
-    code: "https://github.com/farhan-real/nothing-eq-decoder"
-  },
-  {
-    name: "Rail Signal Studio",
-    type: "Live Web App",
-    categories: ["web", "tools"],
-    icon: "fa-solid fa-diagram-project",
-    description: "An offline 2D CAD layout designer and railway interlocking simulator. Features an embedded scripting language (DSL) with a custom lexer and tokenizer, non-blocking state recovery, and a deterministic 20 TPS execution engine decoupled from browser frame rates.",
-    technologies: ["JavaScript", "HTML5 Canvas", "Custom Compiler / DSL", "State Machines", "CSS3"],
-    site: "https://farhan-real.github.io/rail-signal-studio/",
-    code: "https://github.com/farhan-real/rail-signal-studio"
-  },
-  {
-    name: "FreshRoute: Agri-Supply Chain Optimization",
-    type: "Web UI",
-    categories: ["tools", "web"],
-    icon: "fa-solid fa-route",
-    description: "An automated decision-support and optimization engine for perishable produce distribution. Built with a dual-solver architecture (exact SciPy HiGHS Linear Programming alongside a sub-millisecond priority heuristic), integrating thermal shelf-life decay modeling, Monte Carlo risk analysis, and strict Pydantic data validation.",
-    technologies: ["Python", "SciPy (HiGHS LP)", "Pydantic v2", "Streamlit", "Stochastic Modeling"],
-    site: null, // CLI & Streamlit application
-    code: "https://github.com/farhan-real/freshroute"
-  },
-  {
-    name: "2048 Reimagined",
-    type: "Web & Android",
-    categories: ["web", "mobile", "pwa"],
-    icon: "fa-solid fa-gamepad",
-    description: "A cross-platform PWA and auto-updating Android client engineered for 120Hz/144Hz displays. Features a modular dynamic theming engine 20+ Themes with live Dark/Light toggles, an 25-track chiptune soundtrack with a real-time reactive canvas frequency visualizer, an offline-first Service Worker cache that auto-updates directly from the web without APK reinstalls,  a native Kotlin haptic bridge, and deterministic PRNG state hashing.",
-    technologies: [ "PWA / Service Worker", "Android / Kotlin", "JavaScript (ES6+)", "HTML5 Canvas 2D", "Web Audio API", "GPU Composition"],
-    site: "https://farhan-real.github.io/2048Reimagined-Web/",
-    code: "https://github.com/farhan-real/2048-reimagined"
-  },
-  {
-    name: "MDViewer",
-    type: "Live Web App",
-    categories: ["web", "tools"],
-    icon: "fa-solid fa-file-code",
-    description: "A zero-dependency, offline Markdown viewer engineered for technical documentation. Features built-in multi-language syntax highlighting, regex-based filename extraction from section headings, an interactive hierarchical table of contents, and a dedicated sequential code-copy menu with local persistence.",
-    technologies: ["JavaScript", "Regex Parsing", "Syntax Highlighting", "DOM Architecture"],
-    site: "https://farhan-real.github.io/MDViewer/",
-    code: "https://github.com/farhan-real/MDViewer"
   },
   {
     name: "Airspace Standoff",
     type: "Live Web App",
     categories: ["web", "mobile", "simulations"],
     icon: "fa-solid fa-satellite-dish",
-    description: "A real-time C4ISR tactical radar terminal and air wing command simulator built from scratch in vanilla JavaScript. Features dynamic microwave radar physics based on the radar range equation, aspect-dependent RCS calculations, kinematic pursuit guidance, and multi-agent AI scheduling with zero runtime dependencies.",
-    technologies: ["JavaScript (ES6+)", "HTML5 Canvas", "Discrete Integration", "Web Audio API"],
+    description: "Zero dependency radar combat and air strike simulator running at 200+ FPS on Canvas. Models aspect based radar visibility, proportional navigation missiles, SAM reload cycles, 113 aircraft, 44 ground defenses, live telemetry graphs, and delta compressed sortie replays.",
+    technologies: ["JavaScript", "HTML5 Canvas", "Web Audio API", "Radar Physics", "ProNav Guidance"],
     site: "https://farhan-real.github.io/airspace-standoff/",
     code: "https://github.com/farhan-real/airspace-standoff"
+  },
+  {
+    name: "Rail Signal Studio",
+    type: "Live Web App",
+    categories: ["web", "tools", "simulations"],
+    icon: "fa-solid fa-diagram-project",
+    description: "Offline 2D railway signal designer and interlocking simulator with its own scripting language, syntax highlighter, linter, and autocomplete. Runs a fixed 20 TPS logic clock with nonblocking timed latches alongside custom control desks and live track maps.",
+    technologies: ["JavaScript", "HTML5 Canvas", "Custom DSL", "State Machines", "20 TPS Engine"],
+    site: "https://farhan-real.github.io/rail-signal-studio/",
+    code: "https://github.com/farhan-real/rail-signal-studio"
+  },
+  {
+    name: "FreshRoute: Supply Chain Optimizer",
+    type: "Web UI",
+    categories: ["python", "tools", "simulations", "web"],
+    icon: "fa-solid fa-route",
+    description: "Built solo in an 8 hour hackathon to cut farm to market produce waste. Pairs a 0.26 ms dispatch heuristic with a SciPy HiGHS linear programming solver, Q10 heat decay modeling, and Monte Carlo risk analysis, eliminating spoilage in benchmark tests.",
+    technologies: ["Python", "SciPy (HiGHS LP)", "Pydantic v2", "Streamlit", "Monte Carlo", "Pytest"],
+    site: null, // CLI & Streamlit application
+    code: "https://github.com/farhan-real/freshroute"
+  },
+  {
+    name: "Information Pathway",
+    type: "Windows App",
+    categories: ["python", "simulations", "tools"],
+    icon: "fa-solid fa-circle-nodes",
+    description: "Simulates how leaks and rumors spread through social networks, or works backward from observed timestamps to infer hidden channels and physical overhearing. Combines Random Forest sharing models, Ridge delay regression, Bayesian belief updates, and Cytoscape.js.",
+    technologies: ["Python", "Scikit-Learn", "NetworkX", "Cytoscape.js", "PyWebView"],
+    site: null, // Desktop application / PyWebView
+    code: "https://github.com/farhan-real/information-pathway"
   },
   {
     name: "Lumina",
     type: "Live Web App",
     categories: ["web", "simulations"],
     icon: "fa-solid fa-wave-square",
-    description: "A 2D geometric optics and ray-tracing engine running at 200+ FPS using pure web standards. Accurately simulates Snell's law refraction, chromatic dispersion, thin-lens transformations, and gravitational light bending using zero-allocation raycasting loops.",
-    technologies: ["JavaScript", "HTML5 Canvas 2D", "Mathematical Modeling", "Performance Optimization"],
+    description: "2D optics physics puzzle game running at 200+ FPS on HTML5 Canvas with zero heap allocations in the raycast loop. Models Snell's law refraction, prism color dispersion, convex and concave lenses, portals, and black hole light bending.",
+    technologies: ["JavaScript", "HTML5 Canvas", "2D Raycasting", "Optics Physics"],
     site: "https://farhan-real.github.io/lumina/",
     code: "https://github.com/farhan-real/lumina"
+  },
+  {
+    name: "Nothing X Advanced EQ Encoder/Decoder",
+    type: "CLI Tool",
+    categories: ["python", "tools"],
+    icon: "fa-solid fa-sliders",
+    description: "Python tool that decodes Nothing X 8 band EQ profiles from screenshots by unpacking their Gzip binary QR payload. Checks gains, frequencies, and Q values against hardware limits, exports CSVs, and generates working dot matrix QR share cards.",
+    technologies: ["Python", "Binary Parsing", "Gzip", "ZBar", "QR Encoding"],
+    site: null, // Python CLI
+    code: "https://github.com/farhan-real/nothing-eq-decoder"
+  },
+  {
+    name: "MDViewer",
+    type: "Live Web App",
+    categories: ["web", "tools"],
+    icon: "fa-solid fa-file-code",
+    description: "Offline Markdown and MathJax LaTeX viewer that opens straight from file:// with no server or build step. Includes syntax highlighting for 8 languages, heading based filename detection, binary search TOC scrollspy, A4 PDF export, and a quick code copy bar.",
+    technologies: ["JavaScript", "MathJax v3", "Custom Parser", "Syntax Highlighter", "Binary Search TOC"],
+    site: "https://farhan-real.github.io/MDViewer/",
+    code: "https://github.com/farhan-real/MDViewer"
+  },
+  {
+    name: "2048 Reimagined",
+    type: "Web & Android",
+    categories: ["web", "mobile"],
+    icon: "fa-solid fa-gamepad",
+    description: "Offline 2048 PWA and Android app tuned for high refresh displays. Includes 20+ themes with live light and dark toggles, a 25 track chiptune player with a live spectrum visualizer, canvas merge particles, and optional seeded RNG to prevent undo exploits.",
+    technologies: ["JavaScript", "PWA", "Service Worker", "Kotlin", "HTML5 Canvas", "Web Audio API"],
+    site: "https://farhan-real.github.io/2048Reimagined-Web/",
+    code: "https://github.com/farhan-real/2048-reimagined"
   }
 ];
