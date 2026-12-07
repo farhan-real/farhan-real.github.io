@@ -81,8 +81,12 @@
   gap: 1rem;
 }
 
-.project-card--featured {
+.project-card--featured,
+.project-card--wide {
   grid-column: 1 / -1;
+}
+
+.project-card--featured {
   background-color: var(--md-primary-container);
   color: var(--md-on-primary-container);
   border-color: var(--md-primary-border);
@@ -302,7 +306,8 @@
     grid-template-columns: 1fr;
   }
 
-  .project-card--featured {
+  .project-card--featured,
+  .project-card--wide {
     grid-column: auto;
   }
 }

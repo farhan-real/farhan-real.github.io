@@ -33,8 +33,13 @@ export function initProjects() {
     const fragment = document.createDocumentFragment();
     filtered.forEach((project, idx) => {
       const card = document.createElement('article');
-      const isFeatured = filtered.length % 2 === 1 && idx === 0;
-      card.className = isFeatured ? 'project-card project-card--featured' : 'project-card';
+      const isFeatured = idx === 0;
+      const isTrailingWide = filtered.length % 2 === 0 && idx === filtered.length - 1;
+      card.className = isFeatured
+        ? 'project-card project-card--featured'
+        : isTrailingWide
+          ? 'project-card project-card--wide'
+          : 'project-card';
 
       const typeLabel = project.type || (project.site ? 'Live Web App' : 'CLI Tool');
       let typeClass = 'project-status-pill--live';

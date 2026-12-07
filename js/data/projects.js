@@ -32,8 +32,8 @@ export const projectsData = [
     type: "CLI Tool",
     categories: ["python", "tools"],
     icon: "fa-solid fa-headphones",
-    description: "Audio mastering QA and arrangement diffing engine in Python. Computes ITU-R BS.1770-4 LUFS, 48-tap polyphase FIR 4x true peak, 100 ms sliding stereo correlation, and 4-band Welch PSD. Aligns tempo-scaled sections using 25D Chroma/MFCC vectors, bipartite interval subtraction, and HTML reports.",
-    technologies: ["Python", "NumPy / SciPy", "Librosa", "Polyphase FIR", "Chroma / MFCC", "Pytest"],
+    description: "Python CLI tool that compares two mixes for mastering checks and arrangement changes. Measures loudness (LUFS), true peak, stereo correlation, and frequency balance, aligns tempo-shifted sections to spot added or cut parts, and exports a standalone HTML report.",
+    technologies: ["Python", "NumPy / SciPy", "Librosa", "Audio Analysis", "Pytest"],
     site: null, // CLI tool & Python library with standalone HTML report export
     code: "https://github.com/farhan-real/audiodelta"
   },
