@@ -1,6 +1,7 @@
 import { aboutData } from '../data/about.js';
 import { projectsData } from '../data/projects.js';
 import { skillsData } from '../data/skills.js';
+import { renderIconHtml, setSlotIcon } from './icons.js';
 
 export function renderAbout() {
   const navBrand = document.getElementById('nav-brand-name');
@@ -8,7 +9,7 @@ export function renderAbout() {
 
   const heroBadge = document.getElementById('hero-badge');
   if (heroBadge) {
-    heroBadge.innerHTML = `<i class="fa-solid fa-bolt"></i> <span>${aboutData.statusBadge}</span>`;
+    heroBadge.innerHTML = `${renderIconHtml('fa-solid fa-bolt')} <span>${aboutData.statusBadge}</span>`;
   }
 
   const heroName = document.getElementById('hero-name');
@@ -69,7 +70,7 @@ export function renderAbout() {
       .map(
         (app) => `
         <a href="${app.site}" target="_blank" rel="noopener noreferrer" class="quick-app-chip">
-          <i class="${app.icon}"></i>
+          ${renderIconHtml(app.icon)}
           <span>${app.name}</span>
         </a>
       `
@@ -79,25 +80,26 @@ export function renderAbout() {
 
   const socialsContainer = document.getElementById('hero-socials');
   if (socialsContainer) {
-    socialsContainer.innerHTML = '';
+    let socialsHtml = '';
     if (aboutData.links.github) {
-      socialsContainer.innerHTML += `
+      socialsHtml += `
         <a href="${aboutData.links.github}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <i class="fa-brands fa-github"></i><span>GitHub</span>
+          ${renderIconHtml('fa-brands fa-github')}<span>GitHub</span>
         </a>`;
     }
     if (aboutData.links.linkedin) {
-      socialsContainer.innerHTML += `
+      socialsHtml += `
         <a href="${aboutData.links.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span>
+          ${renderIconHtml('fa-brands fa-linkedin-in')}<span>LinkedIn</span>
         </a>`;
     }
     if (aboutData.email) {
-      socialsContainer.innerHTML += `
+      socialsHtml += `
         <a href="mailto:${aboutData.email}" aria-label="Email">
-          <i class="fa-regular fa-envelope"></i><span>Email</span>
+          ${renderIconHtml('fa-regular fa-envelope')}<span>Email</span>
         </a>`;
     }
+    socialsContainer.innerHTML = socialsHtml;
   }
 
   const cardsContainer = document.getElementById('about-cards-container');
@@ -108,7 +110,7 @@ export function renderAbout() {
         <article class="about-card about-card--${index % 3}">
           <div class="about-card-top">
             <div class="about-icon-badge">
-              <i class="${card.icon}"></i>
+              ${renderIconHtml(card.icon)}
             </div>
             <span class="about-index">0${index + 1}</span>
           </div>
@@ -163,17 +165,16 @@ export function renderAbout() {
   const copyEmailBtn = document.getElementById('contact-copy-email');
   if (copyEmailBtn && aboutData.email) {
     const emailTextEl = copyEmailBtn.querySelector('.copy-email-text');
-    const copyIconEl = copyEmailBtn.querySelector('.copy-email-icon');
     if (emailTextEl) emailTextEl.textContent = aboutData.email;
     copyEmailBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(aboutData.email);
         copyEmailBtn.classList.add('is-copied');
-        if (copyIconEl) copyIconEl.className = 'fa-solid fa-check copy-email-icon';
+        setSlotIcon(copyEmailBtn, 'fa-solid fa-check', 'copy-email-icon');
         if (emailTextEl) emailTextEl.textContent = 'Copied to clipboard';
         setTimeout(() => {
           copyEmailBtn.classList.remove('is-copied');
-          if (copyIconEl) copyIconEl.className = 'fa-regular fa-copy copy-email-icon';
+          setSlotIcon(copyEmailBtn, 'fa-regular fa-copy', 'copy-email-icon');
           if (emailTextEl) emailTextEl.textContent = aboutData.email;
         }, 2000);
       } catch {

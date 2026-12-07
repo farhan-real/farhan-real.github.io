@@ -12,12 +12,33 @@ html {
 body {
   font-family: var(--font-main);
   font-size: 0.98rem;
+  font-size-adjust: from-font;
   background-color: var(--md-surface);
   color: var(--md-on-surface);
   line-height: 1.6;
-  transition: background-color var(--transition-normal), color var(--transition-normal);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+html.theme-ready body {
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+.ui-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+i[class*="fa-"],
+i[class*="devicon-"] {
+  display: inline-block;
+  min-width: 1em;
+  text-align: center;
+  flex-shrink: 0;
 }
 
 ::selection {
@@ -51,6 +72,12 @@ body {
 
 .section {
   padding: 3.75rem 0;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 520px;
+}
+
+#projects.section {
+  contain-intrinsic-block-size: auto 1800px;
 }
 
 .section-header {

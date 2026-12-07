@@ -1,25 +1,25 @@
+import { setSlotIcon } from './icons.js';
+
 export function initNav() {
   const navToggle = document.getElementById('nav-toggle');
   const navMenu = document.getElementById('nav-menu');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section[id]');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = Array.from(document.querySelectorAll('section[id]'));
 
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('show-menu');
-      const icon = navToggle.querySelector('i');
-      if (navMenu.classList.contains('show-menu')) {
-        icon.className = 'fa-solid fa-xmark';
-      } else {
-        icon.className = 'fa-solid fa-bars';
-      }
+      const isOpen = navMenu.classList.toggle('show-menu');
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      setSlotIcon(navToggle, isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars');
     });
   }
 
   function closeMenu() {
+    if (!navMenu) return;
     navMenu.classList.remove('show-menu');
     if (navToggle) {
-      navToggle.querySelector('i').className = 'fa-solid fa-bars';
+      navToggle.setAttribute('aria-expanded', 'false');
+      setSlotIcon(navToggle, 'fa-solid fa-bars');
     }
   }
 
@@ -28,12 +28,14 @@ export function initNav() {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && navMenu.classList.contains('show-menu')) {
+    if (event.key === 'Escape' && navMenu && navMenu.classList.contains('show-menu')) {
       closeMenu();
     }
   });
 
+  let scrollTicking = false;
   function updateActiveWorkspace() {
+    scrollTicking = false;
     const scrollY = window.pageYOffset;
     const atBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
 
@@ -41,24 +43,30 @@ export function initNav() {
     if (atBottom && sections.length) {
       currentId = sections[sections.length - 1].getAttribute('id');
     } else {
-      sections.forEach((section) => {
-        const sectionTop = section.offsetTop - 130;
-        if (scrollY >= sectionTop) {
+      for (let i = 0; i < sections.length; i++) {
+        const section = sections[i];
+        if (scrollY >= section.offsetTop - 130) {
           currentId = section.getAttribute('id');
         }
-      });
+      }
     }
 
-    navLinks.forEach((link) => {
+    for (let i = 0; i < navLinks.length; i++) {
+      const link = navLinks[i];
       const href = link.getAttribute('href') || '';
-      if (href === `#${currentId}`) {
-        link.classList.add('active-link');
-      } else {
-        link.classList.remove('active-link');
-      }
-    });
+      link.classList.toggle('active-link', href === `#${currentId}`);
+    }
   }
 
-  window.addEventListener('scroll', updateActiveWorkspace, { passive: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateActiveWorkspace);
+      }
+    },
+    { passive: true }
+  );
   updateActiveWorkspace();
 }

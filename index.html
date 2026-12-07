@@ -5,27 +5,71 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Farhan | Computer Science Student & Software Developer Portfolio" />
   <title>Farhan | Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2382c8ff'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23002745'%3EF%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google Fonts & Icons -->
+  <!-- Sync theme before first paint to prevent dark/light flash -->
+  <script>
+    (function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(d?'dark':'light'));}catch(e){}})();
+  </script>
+
+  <!-- Critical above-the-fold CSS (mirrors variables, base, bg-mosaic, navbar, hero) -->
+  <style id="critical-css">:root{--font-display: 'Outfit','Plus Jakarta Sans',system-ui,sans-serif;--font-title: 'Outfit','Plus Jakarta Sans',system-ui,sans-serif;--font-main: 'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;--font-mono: 'JetBrains Mono',monospace;--motion-standard: cubic-bezier(0.2,0,0,1);--motion-expressive: cubic-bezier(0.22,1.15,0.36,1);--transition-fast: 0.18s var(--motion-standard);--transition-normal: 0.28s var(--motion-standard);--transition-lift: 0.24s var(--motion-expressive);--container-max-width: 1160px;--hypr-gap: 14px;--hypr-border: 1.5px;--radius-xs: 8px;--radius-sm: 12px;--radius-md: 18px;--radius-lg: 26px;--radius-xl: 32px;--radius-pill: 9999px}[data-theme="light"]{--md-surface-dim: #e5e2f0;--md-surface: #f6f4fb;--md-surface-container-lowest: #ffffff;--md-surface-container-low: #ffffff;--md-surface-container: #edf0f7;--md-surface-container-high: #e3e8f2;--md-surface-container-highest: #d7deec;--md-on-surface: #151722;--md-on-surface-variant: #4c5266;--md-outline: #7c8299;--md-outline-variant: #cfd6e6;--md-primary: #0061a4;--md-on-primary: #ffffff;--md-primary-container: #d3e8ff;--md-on-primary-container: #001d36;--md-primary-border: #87bff5;--md-secondary: #be2750;--md-on-secondary: #ffffff;--md-secondary-container: #ffd9e0;--md-on-secondary-container: #400014;--md-secondary-border: #f59fb3;--md-tertiary: #5941c6;--md-on-tertiary: #ffffff;--md-tertiary-container: #e6dfff;--md-on-tertiary-container: #1a0661;--md-tertiary-border: #b8a6f8;--md-mint: #0a6e4a;--md-on-mint: #ffffff;--md-mint-container: #c4f7de;--md-on-mint-container: #002113;--md-mint-border: #74d9ae;--hypr-bar-bg: rgba(255,255,255,0.88);--surface-shadow: 0 2px 10px rgba(21,23,34,0.04)}[data-theme="dark"]{--md-surface-dim: #0c0d13;--md-surface: #111219;--md-surface-container-lowest: #0e0f15;--md-surface-container-low: #181a24;--md-surface-container: #202330;--md-surface-container-high: #282c3c;--md-surface-container-highest: #32374a;--md-on-surface: #eceef7;--md-on-surface-variant: #a4a9bf;--md-outline: #70768f;--md-outline-variant: #2f3447;--md-primary: #82c8ff;--md-on-primary: #002745;--md-primary-container: #153759;--md-on-primary-container: #d3e9ff;--md-primary-border: #3c6e9e;--md-secondary: #ff8fa3;--md-on-secondary: #4a071b;--md-secondary-container: #4d1b2c;--md-on-secondary-container: #ffd9e0;--md-secondary-border: #8a3a52;--md-tertiary: #c8b8ff;--md-on-tertiary: #231161;--md-tertiary-container: #3a2978;--md-on-tertiary-container: #eee7ff;--md-tertiary-border: #6955b3;--md-mint: #6be5b4;--md-on-mint: #002b1d;--md-mint-container: #113e33;--md-on-mint-container: #c5fae3;--md-mint-border: #2a7560;--hypr-bar-bg: rgba(24,26,36,0.88);--surface-shadow: none}*,*::before,*::after{box-sizing: border-box;margin: 0;padding: 0}html{scroll-behavior: smooth;scroll-padding-top: 86px}body{font-family: var(--font-main);font-size: 0.98rem;font-size-adjust: from-font;background-color: var(--md-surface);color: var(--md-on-surface);line-height: 1.6;overflow-x: hidden;-webkit-font-smoothing: antialiased}html.theme-ready body{transition: background-color var(--transition-normal),color var(--transition-normal)}.ui-icon{display: inline-block;width: 1em;height: 1em;vertical-align: -0.125em;fill: currentColor;flex-shrink: 0}i[class*="fa-"],i[class*="devicon-"]{display: inline-block;min-width: 1em;text-align: center;flex-shrink: 0}::selection{background-color: var(--md-primary-container);color: var(--md-on-primary-container)}::-webkit-scrollbar{width: 10px}::-webkit-scrollbar-track{background: var(--md-surface)}::-webkit-scrollbar-thumb{background: var(--md-outline-variant);border-radius: var(--radius-pill);border: 2px solid var(--md-surface)}::-webkit-scrollbar-thumb:hover{background: var(--md-primary)}.container{width: calc(100% - 2rem);max-width: var(--container-max-width);margin: 0 auto}.section{padding: 3.75rem 0;content-visibility: auto;contain-intrinsic-block-size: auto 520px}#projects.section{contain-intrinsic-block-size: auto 1800px}.section-header{display: flex;flex-direction: column;gap: 0.5rem;margin-bottom: 1.5rem}.section-meta{display: flex;align-items: center;gap: 0.75rem}.ws-tag{display: inline-flex;align-items: center;font-family: var(--font-mono);font-size: 0.72rem;font-weight: 700;letter-spacing: 0.06em;text-transform: uppercase;padding: 0.25rem 0.75rem;border-radius: var(--radius-pill);background-color: var(--md-primary-container);color: var(--md-on-primary-container);border: 1px solid var(--md-primary-border)}.ws-tag--coral{background-color: var(--md-secondary-container);color: var(--md-on-secondary-container);border-color: var(--md-secondary-border)}.ws-tag--mint{background-color: var(--md-mint-container);color: var(--md-on-mint-container);border-color: var(--md-mint-border)}.ws-tag--violet{background-color: var(--md-tertiary-container);color: var(--md-on-tertiary-container);border-color: var(--md-tertiary-border)}.section-rule{flex: 1;height: 1px;background-color: var(--md-outline-variant)}.section-heading-row{display: flex;align-items: baseline;justify-content: space-between;flex-wrap: wrap;gap: 0.35rem 1.25rem}.section-title{font-family: var(--font-display);font-size: clamp(1.85rem,3vw,2.35rem);font-weight: 800;letter-spacing: -0.025em;line-height: 1.1;color: var(--md-on-surface);text-align: left}.section-subtitle{color: var(--md-on-surface-variant);font-size: 0.92rem;text-align: left;margin: 0}.window-bar{display: flex;align-items: center;justify-content: space-between;gap: 0.75rem;padding-bottom: 0.65rem;border-bottom: 1px solid var(--md-outline-variant)}.window-label{font-family: var(--font-mono);font-size: 0.72rem;font-weight: 600;letter-spacing: 0.05em;text-transform: uppercase;color: var(--md-on-surface-variant)}.window-pill{font-family: var(--font-mono);font-size: 0.7rem;font-weight: 600;padding: 0.18rem 0.55rem;border-radius: var(--radius-pill);background-color: var(--md-surface-container-highest);color: var(--md-on-surface-variant)}.btn{display: inline-flex;align-items: center;justify-content: center;gap: 0.55rem;padding: 0.76rem 1.4rem;border-radius: var(--radius-pill);font-family: var(--font-main);font-weight: 700;font-size: 0.9rem;text-decoration: none;cursor: pointer;border: var(--hypr-border) solid transparent;transition: background-color var(--transition-fast),color var(--transition-fast),border-color var(--transition-fast),transform var(--transition-lift)}.btn:hover{transform: translateY(-2px)}.btn:active{transform: scale(0.98)}.btn-primary{background-color: var(--md-primary);color: var(--md-on-primary);border-color: var(--md-primary)}.btn-primary:hover{background-color: var(--md-primary-container);color: var(--md-on-primary-container);border-color: var(--md-primary)}.btn-tonal{background-color: var(--md-secondary-container);color: var(--md-on-secondary-container);border-color: var(--md-secondary-border)}.btn-tonal:hover{background-color: var(--md-secondary);color: var(--md-on-secondary);border-color: var(--md-secondary)}.btn-outline{background-color: var(--md-surface-container);color: var(--md-on-surface);border-color: var(--md-outline-variant)}.btn-outline:hover{background-color: var(--md-surface-container-high);border-color: var(--md-primary);color: var(--md-primary)}.footer{padding: 0.75rem 0 2rem}.footer-container{display: flex;justify-content: space-between;align-items: center;flex-wrap: wrap;gap: 1rem;padding: 0.85rem 1.35rem;background-color: var(--md-surface-container);border: var(--hypr-border) solid var(--md-outline-variant);border-radius: var(--radius-pill);box-shadow: var(--surface-shadow);color: var(--md-on-surface-variant);font-size: 0.86rem}.footer-left{display: flex;align-items: center;gap: 0.75rem;flex-wrap: wrap}.footer-chip{font-family: var(--font-mono);font-size: 0.74rem;font-weight: 600;padding: 0.25rem 0.7rem;border-radius: var(--radius-pill);background-color: var(--md-surface-container-high);color: var(--md-primary);border: 1px solid var(--md-outline-variant)}.footer-links a{display: inline-flex;align-items: center;gap: 0.45rem;padding: 0.45rem 1rem;border-radius: var(--radius-pill);background-color: var(--md-primary-container);color: var(--md-on-primary-container);border: 1px solid var(--md-primary-border);font-size: 0.8rem;font-weight: 700;text-decoration: none;transition: background-color var(--transition-fast),color var(--transition-fast),border-color var(--transition-fast),transform var(--transition-lift)}.footer-links a:hover{background-color: var(--md-primary);color: var(--md-on-primary);border-color: var(--md-primary);transform: translateY(-2px)}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration: 0.01ms !important;transition-duration: 0.01ms !important;scroll-behavior: auto !important}}@media screen and (max-width: 640px){.section{padding: 3.25rem 0}.footer-container{border-radius: var(--radius-lg);justify-content: center;text-align: center}.footer-left{justify-content: center}}.bg-mosaic{position: fixed;inset: 0;z-index: -1;pointer-events: none;overflow: hidden;display: grid;justify-content: start;align-content: start;gap: 0;padding: 0;opacity: 0;transition: opacity 0.35s var(--motion-standard)}.bg-mosaic.is-ready{opacity: 1}.bg-tile-cell{width: 100%;height: 100%;border-right: 1px solid rgba(148,163,184,0.025);border-bottom: 1px solid rgba(148,163,184,0.025);display: flex;align-items: center;justify-content: center;overflow: hidden}.bg-tile-inner{--tile-rot: 0deg;--tile-alpha: 0.05;--tile-stroke: var(--md-primary);--tile-accent: var(--md-tertiary);width: 100%;height: 100%;opacity: var(--tile-alpha);transform: rotate(var(--tile-rot)) scale(1);transition: transform 0.62s cubic-bezier(0.22,1,0.36,1),opacity 0.24s var(--motion-standard)}.bg-tile-inner.is-animating{will-change: transform,opacity}[data-theme="light"] .bg-tile-cell{border-right-color: rgba(100,116,139,0.04);border-bottom-color: rgba(100,116,139,0.04)}[data-theme="light"] .bg-tile-inner{--tile-alpha: 0.065}.bg-tile-inner.is-swapping{opacity: 0;transform: rotate(var(--tile-rot)) scale(0.9);transition: opacity 0.22s var(--motion-standard),transform 0.22s var(--motion-standard)}.bg-tile-inner svg{width: 100%;height: 100%;display: block}.bg-tile-inner .tile-stroke{stroke: var(--tile-stroke)}.bg-tile-inner .tile-accent{stroke: var(--tile-accent)}@media (prefers-reduced-motion: reduce){.bg-tile-inner{transition: none}}.header{position: sticky;top: 10px;left: 0;width: 100%;z-index: 1000;padding: 0 1rem;pointer-events: none}.nav{pointer-events: auto;width: 100%;max-width: var(--container-max-width);margin: 0 auto;height: 58px;padding: 0.4rem 0.6rem 0.4rem 0.7rem;display: flex;justify-content: space-between;align-items: center;gap: 0.75rem;background-color: var(--hypr-bar-bg);backdrop-filter: blur(18px);-webkit-backdrop-filter: blur(18px);border: var(--hypr-border) solid var(--md-outline-variant);border-radius: var(--radius-pill);box-shadow: var(--surface-shadow);transition: background-color var(--transition-normal),border-color var(--transition-fast)}.nav-logo{font-family: var(--font-display);font-size: 0.96rem;font-weight: 700;color: var(--md-on-surface);text-decoration: none;display: inline-flex;align-items: center;gap: 0.5rem;padding: 0.25rem 0.65rem 0.25rem 0.25rem;border-radius: var(--radius-pill);background: transparent;border: none;transition: background-color var(--transition-fast),color var(--transition-fast);white-space: nowrap}.brand-mark{width: 30px;height: 30px;border-radius: 10px 10px 10px 4px;background-color: var(--md-primary);color: var(--md-on-primary);display: inline-flex;align-items: center;justify-content: center;font-family: var(--font-display);font-size: 0.86rem;font-weight: 700}.nav-logo:hover{background-color: var(--md-surface-container);color: var(--md-primary)}.nav-menu{display: flex;align-items: center}.nav-list{display: flex;align-items: center;list-style: none;gap: 0.2rem;padding: 0;background: transparent;border: none}.nav-link{display: inline-flex;align-items: center;gap: 0.42rem;text-decoration: none;color: var(--md-on-surface-variant);font-size: 0.84rem;font-weight: 600;padding: 0.4rem 0.85rem;border-radius: var(--radius-pill);transition: background-color var(--transition-fast),color var(--transition-fast),padding var(--transition-normal)}.nav-link:hover{color: var(--md-on-surface);background-color: var(--md-surface-container)}.nav-link.active-link{background-color: var(--md-primary);color: var(--md-on-primary);padding: 0.4rem 1.05rem}.ws-num{font-family: var(--font-mono);font-size: 0.72rem;font-weight: 700;opacity: 0.65}.nav-link.active-link .ws-num{opacity: 1}.nav-actions{display: flex;align-items: center;gap: 0.45rem}.theme-toggle,.nav-toggle{background-color: var(--md-surface-container);border: none;border-radius: var(--radius-pill);font-size: 0.8rem;font-weight: 700;font-family: var(--font-main);color: var(--md-on-surface);cursor: pointer;height: 36px;padding: 0 0.85rem;display: inline-flex;align-items: center;justify-content: center;gap: 0.42rem;transition: background-color var(--transition-fast),color var(--transition-fast)}.theme-toggle:hover,.nav-toggle:hover{background-color: var(--md-tertiary-container);color: var(--md-on-tertiary-container)}.nav-toggle{display: none;width: 36px;padding: 0}@media screen and (max-width: 920px){.nav-link{padding: 0.38rem 0.68rem;font-size: 0.82rem}.nav-link.active-link{padding: 0.38rem 0.9rem}}@media screen and (max-width: 768px){.nav{padding: 0.35rem 0.45rem 0.35rem 0.55rem}.nav-toggle{display: inline-flex}.theme-label{display: none}.theme-toggle{width: 36px;padding: 0}.nav-menu{position: fixed;top: 72px;left: 1rem;right: 1rem;background-color: var(--md-surface-container-low);border: var(--hypr-border) solid var(--md-outline-variant);border-radius: var(--radius-lg);box-shadow: var(--surface-shadow);padding: 0.75rem;opacity: 0;visibility: hidden;transform: translateY(-6px);transition: opacity var(--transition-fast),transform var(--transition-normal),visibility var(--transition-fast)}.nav-menu.show-menu{opacity: 1;visibility: visible;transform: translateY(0)}.nav-list{width: 100%;flex-direction: column;align-items: stretch;gap: 0.35rem}.nav-link{width: 100%;padding: 0.68rem 0.9rem;font-size: 0.9rem;background-color: var(--md-surface-container);border-radius: var(--radius-sm)}.nav-link.active-link{padding: 0.68rem 0.9rem;border-radius: var(--radius-pill)}}.hero{padding: 2.25rem 0 3rem}.hero-layout{position: relative;display: grid;grid-template-columns: minmax(0,1.4fr) minmax(290px,0.95fr);gap: var(--hypr-gap);align-items: stretch}.hero-master{background-color: var(--md-surface-container-low);border: var(--hypr-border) solid var(--md-primary-border);border-radius: var(--radius-xl);box-shadow: var(--surface-shadow);padding: 2.1rem 2.3rem;display: flex;flex-direction: column;justify-content: space-between;gap: 1.65rem;transition: background-color var(--transition-fast),border-color var(--transition-fast),transform var(--transition-lift)}.hero-master:hover{background-color: var(--md-surface-container);border-color: var(--md-primary);transform: translateY(-3px)}.hero-topbar{display: flex;align-items: center;justify-content: space-between;flex-wrap: wrap;gap: 0.6rem;padding-bottom: 0.85rem;border-bottom: 1px solid var(--md-outline-variant)}.hero-badge{display: inline-flex;align-items: center;gap: 0.45rem;padding: 0.28rem 0.75rem;border-radius: var(--radius-pill);background-color: var(--md-mint-container);color: var(--md-on-mint-container);border: 1px solid var(--md-mint-border);font-size: 0.76rem;font-weight: 700}.hero-location{display: inline-flex;align-items: center;gap: 0.4rem;padding: 0.28rem 0.72rem;border-radius: var(--radius-pill);background-color: var(--md-surface-container);color: var(--md-on-surface-variant);font-family: var(--font-mono);font-size: 0.74rem;font-weight: 600;border: 1px solid var(--md-outline-variant)}.hero-main-copy{display: flex;flex-direction: column;gap: 0.7rem}.hero-title{font-family: var(--font-display);font-size: clamp(2.5rem,4.6vw,3.85rem);font-weight: 800;line-height: 1.04;letter-spacing: -0.03em;color: var(--md-on-surface)}.hero-name-accent{color: var(--md-primary);position: relative;display: inline-block}.hero-name-accent::after{content: '';position: absolute;left: 0;right: 0;bottom: 0.08em;height: 0.16em;border-radius: var(--radius-pill);background-color: var(--md-tertiary-container);z-index: -1;transition: background-color var(--transition-fast),height var(--transition-fast)}.hero-master:hover .hero-name-accent::after{background-color: var(--md-primary-container);height: 0.22em}.hero-subtitle{font-family: var(--font-title);font-size: clamp(1.05rem,1.65vw,1.25rem);font-weight: 700;color: var(--md-secondary)}.hero-description{max-width: 56ch;color: var(--md-on-surface-variant);font-size: 0.96rem;line-height: 1.65}.hero-live-highlight{display: inline;color: var(--md-on-surface);font-weight: 600;white-space: nowrap;padding: 0.02em 0.16em;border-radius: 4px;background-image: linear-gradient(transparent 66%,var(--md-mint-container) 66%);-webkit-box-decoration-break: clone;box-decoration-break: clone;transition: color var(--transition-fast),background-image var(--transition-fast)}.hero-live-highlight:hover{color: var(--md-on-mint-container);background-image: linear-gradient(transparent 22%,var(--md-mint-container) 22%)}.hero-layout:has(.hero-live-highlight:hover) .hero-tile--tonal{border-color: var(--md-mint);transform: translateY(-3px)}.hero-tile--tonal .window-label{transition: transform var(--transition-lift),color var(--transition-fast)}.hero-layout:has(.hero-live-highlight:hover) .hero-tile--tonal .window-label,.hero-tile--tonal:hover .window-label{transform: translateX(4px)}.hero-flow-arrow{position: absolute;inset: 0;width: 100%;height: 100%;pointer-events: none;overflow: visible;z-index: 4;opacity: 0;transition: opacity 0.25s var(--motion-standard)}.hero-flow-arrow.is-visible{opacity: 1}.hero-flow-mask-in{fill: var(--md-surface-container-low);transition: fill var(--transition-fast)}.hero-layout:has(.hero-master:hover) .hero-flow-mask-in{fill: var(--md-surface-container)}.hero-flow-mask-out{fill: var(--md-surface)}.hero-flow-mask-tonal{fill: var(--md-mint-container)}.hero-flow-flap{fill: none;stroke-width: 1.6;stroke-linecap: round;transition: stroke var(--transition-fast)}.hero-flow-flap--master{stroke: var(--md-primary-border)}.hero-layout:has(.hero-master:hover) .hero-flow-flap--master{stroke: var(--md-primary)}.hero-flow-flap--tonal{stroke: var(--md-mint-border)}.hero-layout:has(.hero-tile--tonal:hover) .hero-flow-flap--tonal,.hero-layout:has(.hero-live-highlight:hover) .hero-flow-flap--tonal{stroke: var(--md-mint)}.hero-flow-frag-bar{fill: none;stroke: var(--md-primary);stroke-width: 1.6;stroke-linecap: round;opacity: 0.82}.hero-flow-frag-bar--mint{stroke: var(--md-mint)}.hero-flow-frag-chip{fill: var(--md-primary-container);stroke: var(--md-primary);stroke-width: 1.25}.hero-flow-frag-chip--mint{fill: var(--md-mint-container);stroke: var(--md-mint)}.hero-flow-wake{fill: none;stroke: var(--md-primary);stroke-width: 1.25;stroke-linecap: round;opacity: 0.42;transition: opacity var(--transition-fast)}.hero-layout:has(.hero-live-highlight:hover) .hero-flow-wake,.hero-layout:has(.hero-tile--tonal:hover) .hero-flow-wake{opacity: 0.78}.hero-flow-origin-ring{fill: var(--md-surface-container-low);stroke: var(--md-primary);stroke-width: 1.7;transition: fill var(--transition-fast),stroke var(--transition-fast)}.hero-layout:has(.hero-master:hover) .hero-flow-origin-ring{fill: var(--md-surface-container)}.hero-flow-origin-dot{fill: var(--md-primary)}.hero-flow-primary{fill: none;stroke: url(#hero-strand-grad);stroke-width: 1.9;stroke-linecap: round;opacity: 0.92;transition: stroke-dashoffset 0.72s cubic-bezier(0.22,1,0.36,1),opacity var(--transition-fast)}.hero-flow-pulse{fill: none;stroke: var(--md-mint);stroke-width: 2.5;stroke-linecap: round;opacity: 0;transition: opacity var(--transition-fast)}.hero-flow-dart{fill: var(--md-mint-container);stroke: var(--md-mint);stroke-width: 1.8;stroke-linejoin: round}.hero-layout:has(.hero-live-highlight:hover) .hero-flow-primary,.hero-layout:has(.hero-tile--tonal:hover) .hero-flow-primary,.hero-layout:has(.hero-master:hover) .hero-flow-primary{opacity: 1}.hero-layout:has(.hero-live-highlight:hover) .hero-flow-pulse,.hero-layout:has(.hero-tile--tonal:hover) .hero-flow-pulse,.hero-layout:has(.hero-master:hover) .hero-flow-pulse{opacity: 0.95;animation: heroStrandFlow 1.05s linear infinite}@keyframes heroStrandFlow{from{stroke-dashoffset: var(--pulse-len,300)}to{stroke-dashoffset: 0}}.hero-cta{display: flex;gap: 0.4rem;flex-wrap: wrap}.hero-cta .btn:first-child:not(:last-child){border-radius: 9999px 10px 10px 9999px}.hero-cta .btn:last-child:not(:first-child){border-radius: 10px 9999px 9999px 10px}.hero-stack{display: flex;flex-direction: column;gap: var(--hypr-gap)}.hero-tile{background-color: var(--md-surface-container-low);border: var(--hypr-border) solid var(--md-outline-variant);border-radius: var(--radius-lg);box-shadow: var(--surface-shadow);padding: 1.4rem 1.5rem;display: flex;flex-direction: column;gap: 1rem;transition: border-color var(--transition-fast)}.hero-tile:hover{border-color: var(--md-primary)}.m3-shapes{display: inline-flex;align-items: center;gap: 0.4rem}.m3-shape-dot{width: 9px;height: 9px;border-radius: 50%;background-color: var(--md-primary)}.m3-shape-squircle{width: 9px;height: 9px;border-radius: 3px;background-color: var(--md-secondary)}.m3-shape-pill{width: 16px;height: 9px;border-radius: var(--radius-pill);background-color: var(--md-tertiary)}.sysfetch-list{display: flex;flex-direction: column;gap: 0.4rem;font-size: 0.8rem}.sysfetch-row{display: flex;justify-content: space-between;align-items: baseline;gap: 0.75rem;padding: 0.52rem 0.85rem;border-radius: var(--radius-sm);background-color: var(--md-surface-container-high);border: 1px solid var(--md-outline-variant)}.sysfetch-key{color: var(--md-primary);font-weight: 700}.sysfetch-val{color: var(--md-on-surface);text-align: right;font-family: var(--font-mono);font-size: 0.78rem;font-weight: 600}.hero-socials{display: flex;align-items: center;gap: 0.6rem;flex-wrap: wrap}.hero-socials a{display: inline-flex;align-items: center;gap: 0.4rem;padding: 0.42rem 0.82rem;border-radius: var(--radius-pill);background-color: var(--md-surface-container);border: 1px solid var(--md-outline-variant);color: var(--md-on-surface);font-size: 0.78rem;font-weight: 600;text-decoration: none;transition: background-color var(--transition-fast),color var(--transition-fast),border-color var(--transition-fast),transform var(--transition-fast)}.hero-socials a:hover{background-color: var(--md-secondary-container);color: var(--md-on-secondary-container);border-color: var(--md-secondary-border);transform: translateY(-2px)}.hero-tile--tonal{background-color: var(--md-mint-container);color: var(--md-on-mint-container);border-color: var(--md-mint-border);flex: 1;justify-content: space-between;transition: border-color var(--transition-fast),transform var(--transition-lift)}.hero-tile--tonal:hover{border-color: var(--md-mint);transform: translateY(-3px)}.hero-tile--tonal .window-bar{border-bottom-color: var(--md-mint-border)}.hero-tile--tonal .window-label{color: var(--md-on-mint-container);font-weight: 700}.hero-tile--tonal .window-pill{background-color: var(--md-surface-container-lowest);color: var(--md-on-surface);border: 1px solid var(--md-mint-border)}.quick-apps-title{font-family: var(--font-title);font-size: 1.08rem;font-weight: 700;line-height: 1.35;color: var(--md-on-mint-container)}.quick-apps-grid{display: flex;flex-wrap: wrap;gap: 0.5rem}.quick-app-chip{display: inline-flex;align-items: center;gap: 0.42rem;padding: 0.46rem 0.9rem;border-radius: var(--radius-pill);background-color: var(--md-surface-container-lowest);color: var(--md-on-surface);font-size: 0.78rem;font-weight: 700;text-decoration: none;border: 1px solid var(--md-mint-border);transition: transform var(--transition-lift),background-color var(--transition-fast),color var(--transition-fast),border-color var(--transition-fast)}.quick-app-chip:hover{background-color: var(--md-mint);color: var(--md-on-mint);border-color: var(--md-mint);transform: translateY(-2px)}@media screen and (max-width: 960px){.hero-flow-arrow{display: none}.hero-live-highlight{white-space: normal}.hero-layout{grid-template-columns: 1fr}.hero-stack{display: grid;grid-template-columns: repeat(2,minmax(0,1fr))}}@media screen and (max-width: 640px){.hero{padding: 1.15rem 0 2rem}.hero-master{padding: 1.25rem;border-radius: var(--radius-lg)}.hero-stack{grid-template-columns: 1fr}}</style>
+
+  <!-- Preconnect to external font & icon CDNs -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/components/bg-mosaic.css" />
-  <link rel="stylesheet" href="css/components/navbar.css" />
-  <link rel="stylesheet" href="css/components/hero.css" />
-  <link rel="stylesheet" href="css/components/about.css" />
-  <link rel="stylesheet" href="css/components/skills.css" />
-  <link rel="stylesheet" href="css/components/projects.css" />
-  <link rel="stylesheet" href="css/components/education.css" />
-  <link rel="stylesheet" href="css/components/contact.css" />
+  <!-- Preload JS module graph in parallel -->
+  <link rel="modulepreload" href="js/main.js" />
+  <link rel="modulepreload" href="js/modules/theme.js" />
+  <link rel="modulepreload" href="js/modules/nav.js" />
+  <link rel="modulepreload" href="js/modules/about.js" />
+  <link rel="modulepreload" href="js/modules/skills.js" />
+  <link rel="modulepreload" href="js/modules/projects.js" />
+  <link rel="modulepreload" href="js/modules/icons.js" />
+  <link rel="modulepreload" href="js/modules/bgMosaic.js" />
+  <link rel="modulepreload" href="js/data/about.js" />
+  <link rel="modulepreload" href="js/data/projects.js" />
+  <link rel="modulepreload" href="js/data/skills.js" />
+  <link rel="modulepreload" href="js/data/bgTiles.js" />
+
+  <!-- Non-blocking Google Fonts & Icon Stylesheets -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+
+  <!-- Non-blocking Local Stylesheets (critical rules are already inlined above) -->
+  <link rel="preload" href="css/variables.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="css/base.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="css/components/bg-mosaic.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="css/components/navbar.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="css/components/hero.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="css/components/about.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="css/components/skills.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="css/components/projects.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="css/components/education.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="css/components/contact.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components/bg-mosaic.css" />
+    <link rel="stylesheet" href="css/components/navbar.css" />
+    <link rel="stylesheet" href="css/components/hero.css" />
+    <link rel="stylesheet" href="css/components/about.css" />
+    <link rel="stylesheet" href="css/components/skills.css" />
+    <link rel="stylesheet" href="css/components/projects.css" />
+    <link rel="stylesheet" href="css/components/education.css" />
+    <link rel="stylesheet" href="css/components/contact.css" />
+  </noscript>
 </head>
 <body>
+  <svg id="ui-icon-sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><symbol id="ui-fa-solid-fa-moon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol><symbol id="ui-fa-solid-fa-sun" viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol><symbol id="ui-fa-solid-fa-bars" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></symbol><symbol id="ui-fa-solid-fa-xmark" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol><symbol id="ui-fa-solid-fa-bolt" viewBox="0 0 448 512"><path d="M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288H175.5L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7H272.5L349.4 44.6z"/></symbol><symbol id="ui-fa-solid-fa-location-dot" viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></symbol><symbol id="ui-fa-solid-fa-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="ui-fa-brands-fa-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol><symbol id="ui-fa-brands-fa-linkedin-in" viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></symbol><symbol id="ui-fa-regular-fa-envelope" viewBox="0 0 512 512"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></symbol><symbol id="ui-fa-solid-fa-compact-disc" viewBox="0 0 512 512"><path d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 32a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm-96-32a96 96 0 1 0 192 0 96 96 0 1 0 -192 0zM96 240c0-35 17.5-71.1 45.2-98.8S205 96 240 96c8.8 0 16-7.2 16-16s-7.2-16-16-16c-45.4 0-89.2 22.3-121.5 54.5S64 194.6 64 240c0 8.8 7.2 16 16 16s16-7.2 16-16z"/></symbol><symbol id="ui-fa-solid-fa-satellite-dish" viewBox="0 0 512 512"><path d="M192 32c0-17.7 14.3-32 32-32C383.1 0 512 128.9 512 288c0 17.7-14.3 32-32 32s-32-14.3-32-32C448 164.3 347.7 64 224 64c-17.7 0-32-14.3-32-32zM60.6 220.6L164.7 324.7l28.4-28.4c-.7-2.6-1.1-5.4-1.1-8.3c0-17.7 14.3-32 32-32s32 14.3 32 32s-14.3 32-32 32c-2.9 0-5.6-.4-8.3-1.1l-28.4 28.4L291.4 451.4c14.5 14.5 11.8 38.8-7.3 46.3C260.5 506.9 234.9 512 208 512C93.1 512 0 418.9 0 304c0-26.9 5.1-52.5 14.4-76.1c7.5-19 31.8-21.8 46.3-7.3zM224 96c106 0 192 86 192 192c0 17.7-14.3 32-32 32s-32-14.3-32-32c0-70.7-57.3-128-128-128c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></symbol><symbol id="ui-fa-solid-fa-diagram-project" viewBox="0 0 576 512"><path d="M0 80C0 53.5 21.5 32 48 32h96c26.5 0 48 21.5 48 48V96H384V80c0-26.5 21.5-48 48-48h96c26.5 0 48 21.5 48 48v96c0 26.5-21.5 48-48 48H432c-26.5 0-48-21.5-48-48V160H192v16c0 1.7-.1 3.4-.3 5L272 288h96c26.5 0 48 21.5 48 48v96c0 26.5-21.5 48-48 48H272c-26.5 0-48-21.5-48-48V336c0-1.7 .1-3.4 .3-5L144 224H48c-26.5 0-48-21.5-48-48V80z"/></symbol><symbol id="ui-fa-solid-fa-wave-square" viewBox="0 0 640 512"><path d="M128 64c0-17.7 14.3-32 32-32H320c17.7 0 32 14.3 32 32V416h96V256c0-17.7 14.3-32 32-32H608c17.7 0 32 14.3 32 32s-14.3 32-32 32H512V448c0 17.7-14.3 32-32 32H320c-17.7 0-32-14.3-32-32V96H192V256c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32h96V64z"/></symbol><symbol id="ui-fa-solid-fa-arrow-up-right-from-square" viewBox="0 0 512 512"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></symbol><symbol id="ui-fa-solid-fa-paper-plane" viewBox="0 0 512 512"><path d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480V396.4c0-4 1.5-7.8 4.2-10.7L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></symbol><symbol id="ui-fa-regular-fa-copy" viewBox="0 0 448 512"><path d="M384 336H192c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16l140.1 0L400 115.9V320c0 8.8-7.2 16-16 16zM192 384H384c35.3 0 64-28.7 64-64V115.9c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1H192c-35.3 0-64 28.7-64 64V320c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64V448c0 35.3 28.7 64 64 64H256c35.3 0 64-28.7 64-64V416H272v32c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192c0-8.8 7.2-16 16-16H96V128H64z"/></symbol><symbol id="ui-fa-solid-fa-check" viewBox="0 0 448 512"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></symbol><symbol id="ui-fa-solid-fa-arrow-up" viewBox="0 0 384 512"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol></defs></svg>
   <div class="bg-mosaic" id="bg-mosaic" aria-hidden="true"></div>
 
   <!-- ================= WAYBAR NAVBAR ================= -->
@@ -47,12 +91,12 @@
       </div>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" aria-pressed="true">
-          <i class="fa-solid fa-moon"></i>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" aria-pressed="true">
+          <svg class="ui-icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#ui-fa-solid-fa-moon"/></svg>
           <span class="theme-label">Dark</span>
         </button>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
-          <i class="fa-solid fa-bars"></i>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg class="ui-icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#ui-fa-solid-fa-bars"/></svg>
         </button>
       </div>
     </nav>
@@ -65,25 +109,25 @@
         <svg class="hero-flow-arrow" id="hero-flow-arrow" aria-hidden="true"></svg>
         <article class="hero-master">
           <div class="hero-topbar">
-            <div class="hero-badge" id="hero-badge"></div>
-            <span class="hero-location"><i class="fa-solid fa-location-dot"></i> Chennai, India</span>
+            <div class="hero-badge" id="hero-badge"><svg class="ui-icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#ui-fa-solid-fa-bolt"/></svg> <span>Available for Internships & Projects</span></div>
+            <span class="hero-location"><svg class="ui-icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#ui-fa-solid-fa-location-dot"/></svg> Chennai, India</span>
           </div>
 
           <div class="hero-main-copy">
             <h1 class="hero-title">
               Hi, I'm <span class="hero-name-accent" id="hero-name">Farhan</span>.
             </h1>
-            <h2 class="hero-subtitle" id="hero-subtitle"></h2>
-            <p class="hero-description" id="hero-desc"></p>
+            <h2 class="hero-subtitle" id="hero-subtitle">Computer Science Student & Software Developer</h2>
+            <p class="hero-description" id="hero-desc">I build web apps, simulations, and tools from scratch in JavaScript, Python, and C++. Rather than wrapping heavy frameworks, I write the core systems myself, from WebAssembly audio and custom languages to optimization solvers and binary decoders. You can run most of them <span class="hero-live-highlight" id="hero-live-highlight">live in your browser</span>.</p>
           </div>
 
           <div class="hero-cta">
             <a href="#projects" class="btn btn-primary">
               <span>Explore Projects</span>
-              <i class="fa-solid fa-arrow-right"></i>
+              <svg class="ui-icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#ui-fa-solid-fa-arrow-right"/></svg>
             </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-tonal" id="hero-github-btn">
-              <i class="fa-brands fa-github"></i>
+            <a href="https://github.com/farhan-real" target="_blank" rel="noopener noreferrer" class="btn btn-tonal" id="hero-github-btn">
+              <svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg>
               <span>GitHub Profile</span>
             </a>
           </div>
@@ -99,8 +143,8 @@
                 <span class="m3-shape-pill"></span>
               </span>
             </div>
-            <div class="sysfetch-list" id="hero-sysfetch"></div>
-            <div class="hero-socials" id="hero-socials"></div>
+            <div class="sysfetch-list" id="hero-sysfetch"><div class="sysfetch-row"><span class="sysfetch-key">University</span><span class="sysfetch-val">VIT Chennai</span></div><div class="sysfetch-row"><span class="sysfetch-key">Degree</span><span class="sysfetch-val">B.Tech CSE (2026-2030)</span></div><div class="sysfetch-row"><span class="sysfetch-key">Projects</span><span class="sysfetch-val">10 built, 6 live</span></div><div class="sysfetch-row"><span class="sysfetch-key">Tech Stack</span><span class="sysfetch-val">27 technologies</span></div></div>
+            <div class="hero-socials" id="hero-socials"><a href="https://github.com/farhan-real" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg><span>GitHub</span></a><a href="https://linkedin.com/in/shaikfarhan7" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ui-icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#ui-fa-brands-fa-linkedin-in"/></svg><span>LinkedIn</span></a><a href="mailto:farhanworld777@gmail.com" aria-label="Email"><svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-regular-fa-envelope"/></svg><span>Email</span></a></div>
           </div>
 
           <div class="hero-tile hero-tile--tonal">
@@ -109,7 +153,7 @@
               <span class="window-pill">Interactive</span>
             </div>
             <p class="quick-apps-title">Interactive applications running directly in your browser.</p>
-            <div class="quick-apps-grid" id="hero-quick-apps"></div>
+            <div class="quick-apps-grid" id="hero-quick-apps"><a href="https://farhan-real.github.io/XM-Studio/" target="_blank" rel="noopener noreferrer" class="quick-app-chip"><svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-solid-fa-compact-disc"/></svg><span>XM-Studio</span></a><a href="https://farhan-real.github.io/airspace-standoff/" target="_blank" rel="noopener noreferrer" class="quick-app-chip"><svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-solid-fa-satellite-dish"/></svg><span>Airspace Standoff</span></a><a href="https://farhan-real.github.io/rail-signal-studio/" target="_blank" rel="noopener noreferrer" class="quick-app-chip"><svg class="ui-icon" viewBox="0 0 576 512" aria-hidden="true"><use href="#ui-fa-solid-fa-diagram-project"/></svg><span>Rail Signal Studio</span></a><a href="https://farhan-real.github.io/lumina/" target="_blank" rel="noopener noreferrer" class="quick-app-chip"><svg class="ui-icon" viewBox="0 0 640 512" aria-hidden="true"><use href="#ui-fa-solid-fa-wave-square"/></svg><span>Lumina</span></a></div>
           </div>
         </aside>
       </div>
@@ -129,7 +173,32 @@
           </div>
         </div>
 
-        <div class="about-grid" id="about-cards-container"></div>
+        <div class="about-grid" id="about-cards-container">
+          <article class="about-card about-card--0">
+            <div class="about-card-top">
+              <div class="about-icon-badge"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
+              <span class="about-index">01</span>
+            </div>
+            <h3>Developer</h3>
+            <p>I write browser apps and desktop tools directly on platform APIs like Canvas, WebAudio, and WebAssembly, keeping latency low and removing build overhead.</p>
+          </article>
+          <article class="about-card about-card--1">
+            <div class="about-card-top">
+              <div class="about-icon-badge"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div>
+              <span class="about-index">02</span>
+            </div>
+            <h3>Builder</h3>
+            <p>I like taking systems apart to see how they work, from decoding binary QR payloads and modeling radar physics to writing custom domain languages.</p>
+          </article>
+          <article class="about-card about-card--2">
+            <div class="about-card-top">
+              <div class="about-icon-badge"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+              <span class="about-index">03</span>
+            </div>
+            <h3>Student</h3>
+            <p>Computer Science undergrad at VIT Chennai focused on algorithms, systems programming, discrete simulation, and optimization.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -147,7 +216,44 @@
           </div>
         </div>
 
-        <div class="skills-grid" id="skills-container"></div>
+        <div class="skills-grid" id="skills-container">
+          <article class="skill-category skill-category--0">
+            <div class="skill-category-header">
+              <div class="skill-category-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+              <h3 class="skill-category-title">Languages</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-pill"><i class="devicon-javascript-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">JavaScript (ES6+)</span></div><div class="skill-pill"><i class="devicon-python-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">Python</span></div><div class="skill-pill"><i class="devicon-cplusplus-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">C++</span></div><div class="skill-pill"><i class="devicon-kotlin-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">Kotlin</span></div><div class="skill-pill"><i class="devicon-typescript-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">TypeScript</span></div><div class="skill-pill"><i class="devicon-azuresqldatabase-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">SQL</span></div><div class="skill-pill"><i class="devicon-html5-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">HTML5 / CSS3</span></div>
+            </div>
+          </article>
+          <article class="skill-category skill-category--1">
+            <div class="skill-category-header">
+              <div class="skill-category-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+              <h3 class="skill-category-title">Web, Audio & Graphics</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-pill"><i class="devicon-wasm-original colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">WebAssembly</span></div><div class="skill-pill"><i class="devicon-html5-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">HTML5 Canvas 2D</span></div><div class="skill-pill"><i class="fa-solid fa-wave-square skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">Web Audio & Worklets</span></div><div class="skill-pill"><i class="fa-solid fa-gears skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">Web Workers</span></div><div class="skill-pill"><i class="fa-solid fa-mobile-screen skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">PWA & Service Workers</span></div><div class="skill-pill"><i class="fa-solid fa-database skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">IndexedDB</span></div><div class="skill-pill"><i class="devicon-react-original colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">React</span></div>
+            </div>
+          </article>
+          <article class="skill-category skill-category--2">
+            <div class="skill-category-header">
+              <div class="skill-category-icon"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i></div>
+              <h3 class="skill-category-title">Python, ML & Optimization</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-pill"><i class="devicon-numpy-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">NumPy</span></div><div class="skill-pill"><i class="fa-solid fa-chart-line skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">SciPy (HiGHS)</span></div><div class="skill-pill"><i class="devicon-scikitlearn-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">Scikit-Learn</span></div><div class="skill-pill"><i class="fa-solid fa-circle-nodes skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">NetworkX</span></div><div class="skill-pill"><i class="fa-solid fa-check-double skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">Pydantic v2</span></div><div class="skill-pill"><i class="fa-solid fa-display skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">Streamlit</span></div><div class="skill-pill"><i class="devicon-postgresql-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">PostgreSQL</span></div>
+            </div>
+          </article>
+          <article class="skill-category skill-category--3">
+            <div class="skill-category-header">
+              <div class="skill-category-icon"><i class="fa-solid fa-terminal" aria-hidden="true"></i></div>
+              <h3 class="skill-category-title">Tools & Platforms</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-pill"><i class="devicon-git-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">Git</span></div><div class="skill-pill"><i class="devicon-github-original skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">GitHub</span></div><div class="skill-pill"><i class="devicon-pytest-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">Pytest</span></div><div class="skill-pill"><i class="devicon-androidstudio-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">Android Studio</span></div><div class="skill-pill"><i class="devicon-linux-plain skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">Linux / Bash</span></div><div class="skill-pill"><i class="devicon-vscode-plain colored skill-pill-icon" aria-hidden="true"></i><span class="skill-pill-name">VS Code</span></div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -165,8 +271,149 @@
           </div>
         </div>
 
-        <div class="projects-filters" id="project-filters"></div>
-        <div class="projects-grid" id="projects-container"></div>
+        <div class="projects-filters" id="project-filters"><button type="button" class="filter-btn active" data-filter="all"><span>All</span><span class="filter-count">10</span></button><button type="button" class="filter-btn " data-filter="web"><span>Web Apps</span><span class="filter-count">7</span></button><button type="button" class="filter-btn " data-filter="tools"><span>Systems & Tools</span><span class="filter-count">7</span></button><button type="button" class="filter-btn " data-filter="simulations"><span>Simulations</span><span class="filter-count">5</span></button><button type="button" class="filter-btn " data-filter="python"><span>Python & ML</span><span class="filter-count">4</span></button><button type="button" class="filter-btn " data-filter="mobile"><span>Mobile & PWA</span><span class="filter-count">3</span></button></div>
+        <div class="projects-grid" id="projects-container">
+          <article class="project-card">
+            <div class="project-card-main">
+              <div class="project-card-top">
+                <div class="project-card-title-group">
+                  <div class="project-card-icon"><svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-solid-fa-compact-disc"/></svg></div>
+                  <h3 class="project-card-title">XM-Studio</h3>
+                </div>
+                <span class="project-status-pill project-status-pill--live">Live Web App</span>
+              </div>
+              <p class="project-card-desc">Offline tracker player handling 5,000+ songs in a 32 node virtual list. Starts in 0ms via libopenmpt WebAssembly in a Web Worker piped to an AudioWorklet, compiles MP3/WAV and 64 point FFT data with 2 track lookahead, syncs encoder delay for a clickless native handoff at 0% CPU, and writes streaming ZIP backups.</p>
+              <div class="project-card-tags"><span>JavaScript</span><span>WebAssembly</span><span>AudioWorklet</span><span>Web Workers</span><span>FFT</span><span>Virtual DOM</span></div>
+            </div>
+            <div class="project-card-actions"><a href="https://farhan-real.github.io/XM-Studio/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-site"><svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-solid-fa-arrow-up-right-from-square"/></svg> <span>Launch Site</span></a><a href="https://github.com/farhan-real/XM-Studio" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-code"><svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg> <span>Source</span></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-card-main">
+              <div class="project-card-top">
+                <div class="project-card-title-group">
+                  <div class="project-card-icon"><i class="fa-solid fa-headphones" aria-hidden="true"></i></div>
+                  <h3 class="project-card-title">AudioDelta</h3>
+                </div>
+                <span class="project-status-pill project-status-pill--cli">CLI Tool</span>
+              </div>
+              <p class="project-card-desc">Audio mastering QA and arrangement diffing engine in Python. Computes ITU-R BS.1770-4 LUFS, 48-tap polyphase FIR 4x true peak, 100 ms sliding stereo correlation, and 4-band Welch PSD. Aligns tempo-scaled sections using 25D Chroma/MFCC vectors, bipartite interval subtraction, and HTML reports.</p>
+              <div class="project-card-tags"><span>Python</span><span>NumPy / SciPy</span><span>Librosa</span><span>Polyphase FIR</span><span>Chroma / MFCC</span><span>Pytest</span></div>
+            </div>
+            <div class="project-card-actions"><a href="https://github.com/farhan-real/audiodelta" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-code"><svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg> <span>View Repository</span></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-card-main">
+              <div class="project-card-top">
+                <div class="project-card-title-group">
+                  <div class="project-card-icon"><svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-solid-fa-satellite-dish"/></svg></div>
+                  <h3 class="project-card-title">Airspace Standoff</h3>
+                </div>
+                <span class="project-status-pill project-status-pill--live">Live Web App</span>
+              </div>
+              <p class="project-card-desc">Zero dependency radar combat and air strike simulator running at 200+ FPS on Canvas. Models aspect based radar visibility, proportional navigation missiles, SAM reload cycles, 113 aircraft, 44 ground defenses, live telemetry graphs, and delta compressed sortie replays.</p>
+              <div class="project-card-tags"><span>JavaScript</span><span>HTML5 Canvas</span><span>Web Audio API</span><span>Radar Physics</span><span>ProNav Guidance</span></div>
+            </div>
+            <div class="project-card-actions"><a href="https://farhan-real.github.io/airspace-standoff/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-site"><svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-solid-fa-arrow-up-right-from-square"/></svg> <span>Launch Site</span></a><a href="https://github.com/farhan-real/airspace-standoff" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-code"><svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg> <span>Source</span></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-card-main">
+              <div class="project-card-top">
+                <div class="project-card-title-group">
+                  <div class="project-card-icon"><svg class="ui-icon" viewBox="0 0 576 512" aria-hidden="true"><use href="#ui-fa-solid-fa-diagram-project"/></svg></div>
+                  <h3 class="project-card-title">Rail Signal Studio</h3>
+                </div>
+                <span class="project-status-pill project-status-pill--live">Live Web App</span>
+              </div>
+              <p class="project-card-desc">Offline 2D railway signal designer and interlocking simulator with its own scripting language, syntax highlighter, linter, and autocomplete. Runs a fixed 20 TPS logic clock with nonblocking timed latches alongside custom control desks and live track maps.</p>
+              <div class="project-card-tags"><span>JavaScript</span><span>HTML5 Canvas</span><span>Custom DSL</span><span>State Machines</span><span>20 TPS Engine</span></div>
+            </div>
+            <div class="project-card-actions"><a href="https://farhan-real.github.io/rail-signal-studio/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-site"><svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-solid-fa-arrow-up-right-from-square"/></svg> <span>Launch Site</span></a><a href="https://github.com/farhan-real/rail-signal-studio" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-code"><svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg> <span>Source</span></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-card-main">
+              <div class="project-card-top">
+                <div class="project-card-title-group">
+                  <div class="project-card-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></div>
+                  <h3 class="project-card-title">FreshRoute: Supply Chain Optimizer</h3>
+                </div>
+                <span class="project-status-pill project-status-pill--webui">Web UI</span>
+              </div>
+              <p class="project-card-desc">Built solo in an 8 hour hackathon to cut farm to market produce waste. Pairs a 0.26 ms dispatch heuristic with a SciPy HiGHS linear programming solver, Q10 heat decay modeling, and Monte Carlo risk analysis, eliminating spoilage in benchmark tests.</p>
+              <div class="project-card-tags"><span>Python</span><span>SciPy (HiGHS LP)</span><span>Pydantic v2</span><span>Streamlit</span><span>Monte Carlo</span><span>Pytest</span></div>
+            </div>
+            <div class="project-card-actions"><a href="https://github.com/farhan-real/freshroute" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-code"><svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg> <span>View Repository</span></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-card-main">
+              <div class="project-card-top">
+                <div class="project-card-title-group">
+                  <div class="project-card-icon"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i></div>
+                  <h3 class="project-card-title">Information Pathway</h3>
+                </div>
+                <span class="project-status-pill project-status-pill--desktop">Windows App</span>
+              </div>
+              <p class="project-card-desc">Simulates how leaks and rumors spread through social networks, or works backward from observed timestamps to infer hidden channels and physical overhearing. Combines Random Forest sharing models, Ridge delay regression, Bayesian belief updates, and Cytoscape.js.</p>
+              <div class="project-card-tags"><span>Python</span><span>Scikit-Learn</span><span>NetworkX</span><span>Cytoscape.js</span><span>PyWebView</span></div>
+            </div>
+            <div class="project-card-actions"><a href="https://github.com/farhan-real/information-pathway" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-code"><svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg> <span>View Repository</span></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-card-main">
+              <div class="project-card-top">
+                <div class="project-card-title-group">
+                  <div class="project-card-icon"><svg class="ui-icon" viewBox="0 0 640 512" aria-hidden="true"><use href="#ui-fa-solid-fa-wave-square"/></svg></div>
+                  <h3 class="project-card-title">Lumina</h3>
+                </div>
+                <span class="project-status-pill project-status-pill--live">Live Web App</span>
+              </div>
+              <p class="project-card-desc">2D optics physics puzzle game running at 200+ FPS on HTML5 Canvas with zero heap allocations in the raycast loop. Models Snell's law refraction, prism color dispersion, convex and concave lenses, portals, and black hole light bending.</p>
+              <div class="project-card-tags"><span>JavaScript</span><span>HTML5 Canvas</span><span>2D Raycasting</span><span>Optics Physics</span></div>
+            </div>
+            <div class="project-card-actions"><a href="https://farhan-real.github.io/lumina/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-site"><svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-solid-fa-arrow-up-right-from-square"/></svg> <span>Launch Site</span></a><a href="https://github.com/farhan-real/lumina" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-code"><svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg> <span>Source</span></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-card-main">
+              <div class="project-card-top">
+                <div class="project-card-title-group">
+                  <div class="project-card-icon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
+                  <h3 class="project-card-title">Nothing X Advanced EQ Encoder/Decoder</h3>
+                </div>
+                <span class="project-status-pill project-status-pill--cli">CLI Tool</span>
+              </div>
+              <p class="project-card-desc">Python tool that decodes Nothing X 8 band EQ profiles from screenshots by unpacking their Gzip binary QR payload. Checks gains, frequencies, and Q values against hardware limits, exports CSVs, and generates working dot matrix QR share cards.</p>
+              <div class="project-card-tags"><span>Python</span><span>Binary Parsing</span><span>Gzip</span><span>ZBar</span><span>QR Encoding</span></div>
+            </div>
+            <div class="project-card-actions"><a href="https://github.com/farhan-real/nothing-eq-decoder" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-code"><svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg> <span>View Repository</span></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-card-main">
+              <div class="project-card-top">
+                <div class="project-card-title-group">
+                  <div class="project-card-icon"><i class="fa-solid fa-file-code" aria-hidden="true"></i></div>
+                  <h3 class="project-card-title">MDViewer</h3>
+                </div>
+                <span class="project-status-pill project-status-pill--live">Live Web App</span>
+              </div>
+              <p class="project-card-desc">Offline Markdown and MathJax LaTeX viewer that opens straight from file:// with no server or build step. Includes syntax highlighting for 8 languages, heading based filename detection, binary search TOC scrollspy, A4 PDF export, and a quick code copy bar.</p>
+              <div class="project-card-tags"><span>JavaScript</span><span>MathJax v3</span><span>Custom Parser</span><span>Syntax Highlighter</span><span>Binary Search TOC</span></div>
+            </div>
+            <div class="project-card-actions"><a href="https://farhan-real.github.io/MDViewer/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-site"><svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-solid-fa-arrow-up-right-from-square"/></svg> <span>Launch Site</span></a><a href="https://github.com/farhan-real/MDViewer" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-code"><svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg> <span>Source</span></a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-card-main">
+              <div class="project-card-top">
+                <div class="project-card-title-group">
+                  <div class="project-card-icon"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></div>
+                  <h3 class="project-card-title">2048 Reimagined</h3>
+                </div>
+                <span class="project-status-pill project-status-pill--live">Web & Android</span>
+              </div>
+              <p class="project-card-desc">Offline 2048 PWA and Android app tuned for high refresh displays. Includes 20+ themes with live light and dark toggles, a 25 track chiptune player with a live spectrum visualizer, canvas merge particles, and optional seeded RNG to prevent undo exploits.</p>
+              <div class="project-card-tags"><span>JavaScript</span><span>PWA</span><span>Service Worker</span><span>Kotlin</span><span>HTML5 Canvas</span><span>Web Audio API</span></div>
+            </div>
+            <div class="project-card-actions"><a href="https://farhan-real.github.io/2048Reimagined-Web/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-site"><svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-solid-fa-arrow-up-right-from-square"/></svg> <span>Launch Site</span></a><a href="https://github.com/farhan-real/2048-reimagined" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-code"><svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg> <span>Source</span></a></div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -184,7 +431,50 @@
           </div>
         </div>
 
-        <div class="timeline" id="education-timeline"></div>
+        <div class="timeline" id="education-timeline">
+          <article class="edu-card edu-card--current">
+            <div class="edu-rail">
+              <div class="edu-node-row">
+                <span class="edu-step">01</span>
+                <span class="edu-status">Current</span>
+              </div>
+              <span class="edu-period">2026 - 2030</span>
+            </div>
+            <div class="edu-body">
+              <h3 class="edu-institution">Vellore Institute of Technology (VIT), Chennai</h3>
+              <p class="edu-degree">Bachelor of Technology - Computer Science and Engineering</p>
+              <p class="edu-desc">Relevant Focus: Data Structures & Algorithms, Object-Oriented Programming, Discrete Mathematics, and Systems Engineering.</p>
+            </div>
+          </article>
+          <article class="edu-card ">
+            <div class="edu-rail">
+              <div class="edu-node-row">
+                <span class="edu-step">02</span>
+                
+              </div>
+              <span class="edu-period">Graduation Year: 2026</span>
+            </div>
+            <div class="edu-body">
+              <h3 class="edu-institution">Narayana Olympiad School, Chennai</h3>
+              <p class="edu-degree">Higher Secondary Education - Class XII (CBSE Board)</p>
+              
+            </div>
+          </article>
+          <article class="edu-card ">
+            <div class="edu-rail">
+              <div class="edu-node-row">
+                <span class="edu-step">03</span>
+                
+              </div>
+              <span class="edu-period">Graduation Year: 2024</span>
+            </div>
+            <div class="edu-body">
+              <h3 class="edu-institution">Narayana E-Techno School, Chennai</h3>
+              <p class="edu-degree">Secondary School Education - Class X (CBSE Board)</p>
+              
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -201,7 +491,7 @@
         <div class="contact-dock">
           <div class="contact-copy">
             <span class="contact-kicker">
-              <i class="fa-solid fa-paper-plane"></i> Direct Contact
+              <svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-solid-fa-paper-plane"/></svg> Direct Contact
             </span>
             <h2 class="contact-heading">Let's build something together.</h2>
             <p class="contact-text">
@@ -212,19 +502,19 @@
           <div class="contact-panel">
             <button type="button" class="copy-email-btn" id="contact-copy-email" aria-label="Copy email address">
               <span class="copy-email-text">farhanworld777@gmail.com</span>
-              <i class="fa-regular fa-copy copy-email-icon"></i>
+              <svg class="ui-icon copy-email-icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#ui-fa-regular-fa-copy"/></svg>
             </button>
             <div class="contact-actions">
-              <a href="#" id="contact-email-btn" class="btn btn-primary">
-                <i class="fa-solid fa-paper-plane"></i>
+              <a href="mailto:farhanworld777@gmail.com" id="contact-email-btn" class="btn btn-primary">
+                <svg class="ui-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-fa-solid-fa-paper-plane"/></svg>
                 <span>Email</span>
               </a>
-              <a href="#" id="contact-github-btn" target="_blank" rel="noopener noreferrer" class="btn btn-tonal">
-                <i class="fa-brands fa-github"></i>
+              <a href="https://github.com/farhan-real" id="contact-github-btn" target="_blank" rel="noopener noreferrer" class="btn btn-tonal">
+                <svg class="ui-icon" viewBox="0 0 496 512" aria-hidden="true"><use href="#ui-fa-brands-fa-github"/></svg>
                 <span>GitHub</span>
               </a>
-              <a href="#" id="contact-linkedin-btn" target="_blank" rel="noopener noreferrer" class="btn btn-outline contact-social-wide">
-                <i class="fa-brands fa-linkedin-in"></i>
+              <a href="https://linkedin.com/in/shaikfarhan7" id="contact-linkedin-btn" target="_blank" rel="noopener noreferrer" class="btn btn-outline contact-social-wide">
+                <svg class="ui-icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#ui-fa-brands-fa-linkedin-in"/></svg>
                 <span>Connect on LinkedIn</span>
               </a>
             </div>
@@ -239,15 +529,15 @@
     <div class="container">
       <div class="footer-container">
         <div class="footer-left">
-          <p>&copy; <span id="current-year"></span> <span id="footer-name">Shaik Farhan</span>. Hosted on GitHub Pages.</p>
+          <p>&copy; <span id="current-year">2026</span> <span id="footer-name">Shaik Farhan</span>. Hosted on GitHub Pages.</p>
         </div>
         <div class="footer-links">
-          <a href="#hero">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+          <a href="#hero">Back to top <svg class="ui-icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#ui-fa-solid-fa-arrow-up"/></svg></a>
         </div>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js" fetchpriority="high"></script>
 </body>
 </html>

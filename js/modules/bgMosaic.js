@@ -1,67 +1,4 @@
-const TILE_DEFS = [
-  { path: 'svg/tile-01.svg', family: 'square' },
-  { path: 'svg/tile-02.svg', family: 'pill' },
-  { path: 'svg/tile-03.svg', family: 'triangle' },
-  { path: 'svg/tile-04.svg', family: 'diamond' },
-  { path: 'svg/tile-05.svg', family: 'line' },
-  { path: 'svg/tile-06.svg', family: 'square' },
-  { path: 'svg/tile-07.svg', family: 'arc' },
-  { path: 'svg/tile-08.svg', family: 'pill' },
-  { path: 'svg/tile-09.svg', family: 'diamond' },
-  { path: 'svg/tile-10.svg', family: 'circle' },
-  { path: 'svg/tile-11.svg', family: 'triangle' },
-  { path: 'svg/tile-12.svg', family: 'pill' },
-  { path: 'svg/tile-13.svg', family: 'arc' },
-  { path: 'svg/tile-14.svg', family: 'chevron' },
-  { path: 'svg/tile-15.svg', family: 'overlap-ct' },
-  { path: 'svg/tile-16.svg', family: 'overlap-sc' },
-  { path: 'svg/tile-17.svg', family: 'overlap-pt' },
-  { path: 'svg/tile-18.svg', family: 'diamond' },
-  { path: 'svg/tile-19.svg', family: 'overlap-sp' },
-  { path: 'svg/tile-20.svg', family: 'triangle' },
-  { path: 'svg/tile-21.svg', family: 'square' },
-  { path: 'svg/tile-22.svg', family: 'circle' },
-  { path: 'svg/tile-23.svg', family: 'arc' },
-  { path: 'svg/tile-24.svg', family: 'overlap-sc' },
-  { path: 'svg/tile-25.svg', family: 'square' },
-  { path: 'svg/tile-26.svg', family: 'line' },
-  { path: 'svg/tile-27.svg', family: 'arc' },
-  { path: 'svg/tile-28.svg', family: 'circle' },
-  { path: 'svg/tile-29.svg', family: 'circle' },
-  { path: 'svg/tile-30.svg', family: 'pill' },
-  { path: 'svg/tile-31.svg', family: 'diamond' },
-  { path: 'svg/tile-32.svg', family: 'line' },
-  { path: 'svg/tile-33.svg', family: 'chevron' },
-  { path: 'svg/tile-34.svg', family: 'arc' },
-  { path: 'svg/tile-35.svg', family: 'triangle' },
-  { path: 'svg/tile-36.svg', family: 'line' },
-  { path: 'svg/tile-37.svg', family: 'triangle' },
-  { path: 'svg/tile-38.svg', family: 'pill' },
-  { path: 'svg/tile-39.svg', family: 'circle' },
-  { path: 'svg/tile-40.svg', family: 'square' },
-  { path: 'svg/tile-41.svg', family: 'chevron' },
-  { path: 'svg/tile-42.svg', family: 'triangle' },
-  { path: 'svg/tile-43.svg', family: 'arc' },
-  { path: 'svg/tile-44.svg', family: 'bracket' },
-  { path: 'svg/tile-45.svg', family: 'diamond' },
-  { path: 'svg/tile-46.svg', family: 'pill' },
-  { path: 'svg/tile-47.svg', family: 'pill' },
-  { path: 'svg/tile-48.svg', family: 'chevron' },
-  { path: 'svg/tile-49.svg', family: 'line' },
-  { path: 'svg/tile-50.svg', family: 'diamond' },
-  { path: 'svg/tile-51.svg', family: 'circle' },
-  { path: 'svg/tile-52.svg', family: 'triangle' },
-  { path: 'svg/tile-53.svg', family: 'square' },
-  { path: 'svg/tile-54.svg', family: 'pill' },
-  { path: 'svg/tile-55.svg', family: 'square' },
-  { path: 'svg/tile-56.svg', family: 'diamond' },
-  { path: 'svg/tile-57.svg', family: 'triangle' },
-  { path: 'svg/tile-58.svg', family: 'pill' },
-  { path: 'svg/tile-59.svg', family: 'arc' },
-  { path: 'svg/tile-60.svg', family: 'chevron' },
-  { path: 'svg/tile-61.svg', family: 'diamond' },
-  { path: 'svg/tile-62.svg', family: 'arc' }
-];
+import { BG_TILES } from '../data/bgTiles.js';
 
 const COLOR_VARS = [
   'var(--md-primary)',
@@ -70,31 +7,22 @@ const COLOR_VARS = [
   'var(--md-mint)'
 ];
 const ROTATIONS = [0, 90, 180, 270];
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
-export async function initBgMosaic() {
+/**
+ * Builds and animates the background geometric SVG mosaic without network fetch waterfalls.
+ */
+export function initBgMosaic() {
   const container = document.getElementById('bg-mosaic');
   if (!container) return;
 
-  const parser = new DOMParser();
-  let parsedTemplates = [];
-
-  try {
-    const rawTexts = await Promise.all(
-      TILE_DEFS.map((def) =>
-        fetch(def.path).then((res) => {
-          if (!res.ok) throw new Error(`Failed to load ${def.path}`);
-          return res.text();
-        })
-      )
-    );
-
-    parsedTemplates = rawTexts.map((txt) => {
-      const doc = parser.parseFromString(txt, 'image/svg+xml');
-      return doc.documentElement;
-    });
-  } catch {
-    return;
-  }
+  const parsedTemplates = BG_TILES.map((tile) => {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 64 64');
+    svg.setAttribute('fill', 'none');
+    svg.innerHTML = tile.svg;
+    return svg;
+  });
 
   let cells = [];
   let cols = 0;
@@ -132,7 +60,7 @@ export async function initBgMosaic() {
       if (nCell && nCell.dataset.pattern !== undefined) {
         const p = Number(nCell.dataset.pattern);
         avoidIds.add(p);
-        avoidFamilies.add(TILE_DEFS[p].family);
+        avoidFamilies.add(BG_TILES[p].family);
       }
     });
 
@@ -145,7 +73,7 @@ export async function initBgMosaic() {
 
     let pool = [];
     for (let i = 0; i < parsedTemplates.length; i++) {
-      if (!avoidIds.has(i) && !avoidFamilies.has(TILE_DEFS[i].family)) {
+      if (!avoidIds.has(i) && !avoidFamilies.has(BG_TILES[i].family)) {
         pool.push(i);
       }
     }
@@ -179,7 +107,7 @@ export async function initBgMosaic() {
   }
 
   function createTileNode(idx) {
-    return document.importNode(parsedTemplates[idx], true);
+    return parsedTemplates[idx].cloneNode(true);
   }
 
   function buildGrid() {
@@ -189,9 +117,9 @@ export async function initBgMosaic() {
 
     container.style.gridTemplateColumns = `repeat(${cols}, ${tileSize}px)`;
     container.style.gridAutoRows = `${tileSize}px`;
-    container.innerHTML = '';
     cells = [];
 
+    const fragment = document.createDocumentFragment();
     for (let i = 0; i < rows * cols; i++) {
       const outer = document.createElement('div');
       outer.className = 'bg-tile-cell';
@@ -202,7 +130,7 @@ export async function initBgMosaic() {
       inner.dataset.busy = '0';
 
       outer.appendChild(inner);
-      container.appendChild(outer);
+      fragment.appendChild(outer);
       cells.push(inner);
     }
 
@@ -223,6 +151,11 @@ export async function initBgMosaic() {
       applyColorPair(cell, pair);
       cell.appendChild(createTileNode(pIdx));
     }
+
+    container.replaceChildren(fragment);
+    requestAnimationFrame(() => {
+      container.classList.add('is-ready');
+    });
   }
 
   // Action 1: Pure smooth 90-degree turning
@@ -242,6 +175,7 @@ export async function initBgMosaic() {
 
     picked.forEach((cell) => {
       cell.dataset.busy = '1';
+      cell.classList.add('is-animating');
       const prevRot = Number(cell.dataset.rot);
       const delta = Math.random() < 0.5 ? 90 : -90;
       const nextRot = prevRot + delta;
@@ -249,7 +183,10 @@ export async function initBgMosaic() {
       cell.style.setProperty('--tile-rot', `${nextRot}deg`);
 
       setTimeout(() => {
-        if (cell.isConnected) cell.dataset.busy = '0';
+        if (cell.isConnected) {
+          cell.dataset.busy = '0';
+          cell.classList.remove('is-animating');
+        }
       }, 650);
     });
   }
@@ -271,7 +208,7 @@ export async function initBgMosaic() {
 
     picked.forEach((cell) => {
       cell.dataset.busy = '1';
-      cell.classList.add('is-swapping');
+      cell.classList.add('is-animating', 'is-swapping');
 
       setTimeout(() => {
         if (!cell.isConnected) return;
@@ -294,7 +231,10 @@ export async function initBgMosaic() {
             if (!cell.isConnected) return;
             cell.classList.remove('is-swapping');
             setTimeout(() => {
-              if (cell.isConnected) cell.dataset.busy = '0';
+              if (cell.isConnected) {
+                cell.dataset.busy = '0';
+                cell.classList.remove('is-animating');
+              }
             }, 260);
           });
         });
@@ -326,5 +266,5 @@ export async function initBgMosaic() {
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(buildGrid, 180);
-  });
+  }, { passive: true });
 }

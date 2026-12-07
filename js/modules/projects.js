@@ -1,4 +1,5 @@
 import { projectCategories, projectsData } from '../data/projects.js';
+import { renderIconHtml } from './icons.js';
 
 export function initProjects() {
   const filtersContainer = document.getElementById('project-filters');
@@ -14,7 +15,7 @@ export function initProjects() {
           ? projectsData.length
           : projectsData.filter((p) => p.categories && p.categories.includes(cat.id)).length;
       return `
-      <button class="filter-btn ${idx === 0 ? 'active' : ''}" data-filter="${cat.id}">
+      <button type="button" class="filter-btn ${idx === 0 ? 'active' : ''}" data-filter="${cat.id}">
         <span>${cat.label}</span>
         <span class="filter-count">${count}</span>
       </button>
@@ -24,13 +25,12 @@ export function initProjects() {
 
   // 2. Render Split Projects
   function renderProjects(categoryFilter = 'all') {
-    projectsContainer.innerHTML = '';
-
     const filtered =
       categoryFilter === 'all'
         ? projectsData
         : projectsData.filter((item) => item.categories && item.categories.includes(categoryFilter));
 
+    const fragment = document.createDocumentFragment();
     filtered.forEach((project, idx) => {
       const card = document.createElement('article');
       const isFeatured = filtered.length % 2 === 1 && idx === 0;
@@ -46,13 +46,13 @@ export function initProjects() {
 
       const siteButton = project.site
         ? `<a href="${project.site}" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-site">
-             <i class="fa-solid fa-arrow-up-right-from-square"></i> <span>Launch Site</span>
+             ${renderIconHtml('fa-solid fa-arrow-up-right-from-square')} <span>Launch Site</span>
            </a>`
         : '';
 
       const codeButton = project.code
         ? `<a href="${project.code}" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-code">
-             <i class="fa-brands fa-github"></i> <span>${project.site ? 'Source' : 'View Repository'}</span>
+             ${renderIconHtml('fa-brands fa-github')} <span>${project.site ? 'Source' : 'View Repository'}</span>
            </a>`
         : '';
 
@@ -61,7 +61,7 @@ export function initProjects() {
           <div class="project-card-top">
             <div class="project-card-title-group">
               <div class="project-card-icon">
-                <i class="${project.icon}"></i>
+                ${renderIconHtml(project.icon)}
               </div>
               <h3 class="project-card-title">${project.name}</h3>
             </div>
@@ -81,8 +81,10 @@ export function initProjects() {
         </div>
       `;
 
-      projectsContainer.appendChild(card);
+      fragment.appendChild(card);
     });
+
+    projectsContainer.replaceChildren(fragment);
   }
 
   renderProjects('all');
